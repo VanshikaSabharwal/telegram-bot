@@ -1,0 +1,469 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="User view v2" id="fjIrjKbsvRSjyRSXjc-y">
+    <mxGraphModel dx="4843" dy="3088" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=3;arcSize=6;" value="&lt;b&gt;Getting started (once per person)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="1160" x="30" y="-100" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Admin shares a personal start link&lt;/b&gt;&lt;br&gt;by WhatsApp, paper or in person" vertex="1">
+          <mxGeometry height="70" width="250" x="40" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Person taps the link&lt;/b&gt;&lt;br&gt;and presses Start in Telegram" vertex="1">
+          <mxGeometry height="70" width="250" x="320" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Admin approves the person&lt;/b&gt;&lt;br&gt;name, team and role checked" vertex="1">
+          <mxGeometry height="70" width="250" x="600" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot can now message them privately&lt;/b&gt;&lt;br&gt;(it cannot message anyone first)" vertex="1">
+          <mxGeometry height="70" width="250" x="900" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-6" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-7" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-8" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=3;arcSize=6;" value="&lt;b&gt;Day one (once per team)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="150" width="870" x="1400" y="-100" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Supervisor sends a voice note&lt;/b&gt;&lt;br&gt;current jobs, machines, regular facts" vertex="1">
+          <mxGeometry height="70" width="200" x="1410" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot drafts a job list&lt;/b&gt;&lt;br&gt;asks about anything unclear" vertex="1">
+          <mxGeometry height="70" width="200" x="1630" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Supervisor confirms the list&lt;/b&gt;&lt;br&gt;it becomes the first task list" vertex="1">
+          <mxGeometry height="70" width="200" x="1850" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Key documents uploaded&lt;/b&gt;&lt;br&gt;drawings, SOPs → company memory" vertex="1">
+          <mxGeometry height="70" width="200" x="2060" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-14" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-15" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Molding group&lt;/b&gt;&lt;br&gt;Owner (optional), Supervisor, Workers, Bot" vertex="1">
+          <mxGeometry height="80" width="260" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Toolroom group&lt;/b&gt;&lt;br&gt;Owner (optional), Supervisor, Workers, Bot" vertex="1">
+          <mxGeometry height="80" width="260" x="330" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Quality Control group&lt;/b&gt;&lt;br&gt;Owner (optional), Supervisor, Workers, Bot" vertex="1">
+          <mxGeometry height="80" width="260" x="640" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Dispatch group&lt;/b&gt;&lt;br&gt;Owner (optional), Supervisor, Workers, Bot" vertex="1">
+          <mxGeometry height="80" width="260" x="940" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Private chat with the bot&lt;/b&gt;&lt;br&gt;Worker / Supervisor / Owner" vertex="1">
+          <mxGeometry height="80" width="260" x="1200" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-21" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-20" value="unlocks">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="-15" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot quietly reads every message&lt;/b&gt;&lt;br&gt;voice notes, text, photos and files; everything is saved" vertex="1">
+          <mxGeometry height="70" width="240" x="630" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-23" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="260" />
+              <mxPoint x="750" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-24" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="260" />
+              <mxPoint x="750" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-25" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="260" />
+              <mxPoint x="750" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-26" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="260" />
+              <mxPoint x="750" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-27" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.67;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-28" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;b&gt;What kind of message is this?&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="210" x="645" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-29" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Just chatting&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;New work is given&lt;/b&gt;&lt;br&gt;&quot;Ramesh, 500 blades by tomorrow&quot;" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;News another team needs&lt;/b&gt;&lt;br&gt;&quot;mould is ready for molding&quot;" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;A question for the bot&lt;/b&gt;&lt;br&gt;asked in private chat" vertex="1">
+          <mxGeometry height="60" width="240" x="1240" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Someone shares a document or a fact&lt;/b&gt;&lt;br&gt;&quot;we changed it to 12 mm&quot;" vertex="1">
+          <mxGeometry height="60" width="240" x="1540" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;An update or correction&lt;/b&gt;&lt;br&gt;&quot;not Ramesh, give it to Suresh&quot;" vertex="1">
+          <mxGeometry height="60" width="240" x="1840" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-36" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-37" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-38" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-32" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-39" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-33" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-40" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-34" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-41" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-42" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;b&gt;About safety?&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;injury, fire, smoke, machine hazard&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="60" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-43" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-42" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-44" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot stays quiet&lt;/b&gt;&lt;br&gt;the message is still saved" vertex="1">
+          <mxGeometry height="60" width="240" x="40" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-45" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-42" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-44" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-46" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Supervisor and owner alerted right away&lt;/b&gt;&lt;br&gt;(which events and who: still being decided)" vertex="1">
+          <mxGeometry height="70" width="240" x="-260" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-47" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-42" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-46" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-48" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&lt;b&gt;Clear who, what and by when?&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="660" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-49" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-31" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-48" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot asks one short question&lt;/b&gt;&lt;br&gt;to the person who sent it, no guessing" vertex="1">
+          <mxGeometry height="60" width="240" x="340" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-51" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-48" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-50" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-52" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-50" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-31" value="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-53" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Supervisor confirms with one tap&lt;/b&gt;&lt;br&gt;(still being decided)" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Is the sender allowed to give work?&lt;/b&gt;&lt;br&gt;supervisor or owner only; a photo or forward cannot. If not: noted for the supervisor" vertex="1">
+          <mxGeometry height="90" width="240" x="340" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-55" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-48" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-54" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="855" />
+              <mxPoint x="460" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-56" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-54" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-53" value="allowed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-57" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;strokeWidth=2;" value="&lt;b&gt;Task is saved&lt;/b&gt;&lt;br&gt;one task, full history kept" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-58" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-53" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-57" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-59" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Worker gets the task privately&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-60" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-59" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Worker accepts the task&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-62" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-61" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Worker replies&lt;/b&gt;&lt;br&gt;&quot;started&quot;, &quot;done&quot;, &quot;stuck&quot;, by voice, text or photo" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-64" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-63" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-65" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="How is it going?" vertex="1">
+          <mxGeometry height="100" width="200" x="660" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-66" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-63" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-65" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-67" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Status updated&lt;/b&gt;&lt;br&gt;the people involved see the latest" vertex="1">
+          <mxGeometry height="60" width="240" x="40" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-68" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot reminds the worker once&lt;/b&gt;&lt;br&gt;no endless nagging" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-69" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Worker says it is done&lt;/b&gt;&lt;br&gt;waiting for confirmation, not closed yet" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-70" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-67" value="working on it">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-71" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-73" value="stuck">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="760" y="1620" /><mxPoint x="625" y="1620" /><mxPoint x="625" y="1850" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-72" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-69" value="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-73" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Supervisor steps in&lt;/b&gt;&lt;br&gt;a person sorts it out" vertex="1">
+          <mxGeometry height="60" width="240" x="640" y="1820" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-74" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-68" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-73" value="still stuck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-75" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Assigner or supervisor confirms it is done&lt;/b&gt;&lt;br&gt;only they can close it" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="1820" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-76" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-69" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-75" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-77" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot checks open tasks on its own&lt;/b&gt;&lt;br&gt;on a timer, no reply needed" vertex="1">
+          <mxGeometry height="70" width="240" x="340" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-78" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-57" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-77" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="1030" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-79" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Deadline passed, no update&lt;/b&gt;&lt;br&gt;(timings still being decided)" vertex="1">
+          <mxGeometry height="60" width="240" x="340" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-80" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-77" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-79" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-81" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-79" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-68" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-82" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Daily rhythm (still being decided)&lt;/b&gt;&lt;br&gt;morning list, mid-day reminder, evening summary" vertex="1">
+          <mxGeometry height="80" width="240" x="40" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-83" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-77" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-82" value="also builds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-84" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;strokeWidth=2;" value="&lt;b&gt;Owner gets private messages&lt;/b&gt;&lt;br&gt;• New task alert with [Accept] [Flag problem]&lt;br&gt;• Evening summary: done, pending, stuck" vertex="1">
+          <mxGeometry height="110" width="240" x="980" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-85" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-84" value="new task alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-86" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Owner taps a button" vertex="1">
+          <mxGeometry height="90" width="180" x="1010" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-87" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-86" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-88" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Accept&lt;/b&gt;&lt;br&gt;just means &quot;I have seen it&quot;; nothing waits on it" vertex="1">
+          <mxGeometry height="70" width="200" x="900" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-89" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Flag problem&lt;/b&gt;&lt;br&gt;task marked stuck, supervisor told" vertex="1">
+          <mxGeometry height="70" width="220" x="1130" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-90" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-86" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-88" value="Accept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-91" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-86" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-89" value="Flag problem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-92" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot checks who is allowed to know&lt;/b&gt;&lt;br&gt;being on the same team is not enough" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-93" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Supervisor confirms with one tap&lt;/b&gt;&lt;br&gt;(still being decided)" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-94" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot tells only those people privately&lt;/b&gt;&lt;br&gt;no copy-paste between groups" vertex="1">
+          <mxGeometry height="60" width="240" x="940" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-95" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-32" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-92" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-96" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-92" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-93" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-97" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-93" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-94" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-98" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot checks what this person may see&lt;/b&gt;&lt;br&gt;before it looks anything up" vertex="1">
+          <mxGeometry height="60" width="240" x="1240" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-99" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Allowed?" vertex="1">
+          <mxGeometry height="100" width="200" x="1260" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-100" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot answers and says where it came from&lt;/b&gt;&lt;br&gt;says if missing or out of date" vertex="1">
+          <mxGeometry height="70" width="240" x="1240" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-101" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot politely says it cannot share that&lt;/b&gt;&lt;br&gt;no hints about what exists" vertex="1">
+          <mxGeometry height="70" width="240" x="1240" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-102" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-98" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-103" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-98" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-99" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-104" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-99" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="fix-gate2" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-105" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-99" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-101" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1510" y="920" /><mxPoint x="1510" y="1275" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-106" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Saved as &quot;not confirmed yet&quot;&lt;/b&gt;&lt;br&gt;uploading a file does not make it official" vertex="1">
+          <mxGeometry height="70" width="240" x="1540" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-107" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;If it disagrees with the approved version&lt;/b&gt;&lt;br&gt;an authorized person is shown the difference; nothing is overwritten" vertex="1">
+          <mxGeometry height="80" width="240" x="1540" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-108" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Authorized person approves it&lt;/b&gt;&lt;br&gt;(who exactly: still being decided)" vertex="1">
+          <mxGeometry height="60" width="240" x="1540" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-109" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Becomes the approved version&lt;/b&gt;&lt;br&gt;old one marked replaced, affected tasks flagged" vertex="1">
+          <mxGeometry height="70" width="240" x="1540" y="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-110" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Bot answers only from approved information&lt;/b&gt;&lt;br&gt;and only to people allowed to see it" vertex="1">
+          <mxGeometry height="70" width="240" x="1540" y="1195" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-111" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-106" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-112" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-106" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-107" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-113" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-107" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-108" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-114" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-108" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-109" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-115" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-109" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-110" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-116" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:11px&quot;&gt;&lt;b&gt;What kind of change?&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="1850" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-117" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-116" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-118" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Worker reports progress on their own task&lt;/b&gt;&lt;br&gt;started, stuck, part arrived" vertex="1">
+          <mxGeometry height="70" width="240" x="1840" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-119" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Change of who, when or how much&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="2140" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-120" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Correction to news already sent&lt;/b&gt;&lt;br&gt;&quot;actually Thursday, not Friday&quot;" vertex="1">
+          <mxGeometry height="70" width="240" x="2440" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-121" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-116" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-118" value="own work">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-122" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-116" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-119" value="task details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-123" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-116" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-120" value="sent news">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-124" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Status updated on the same task&lt;/b&gt;&lt;br&gt;history kept" vertex="1">
+          <mxGeometry height="60" width="240" x="1840" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-125" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-118" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-124" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-126" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:10px&quot;&gt;&lt;b&gt;Is the sender allowed?&lt;/b&gt;&lt;br&gt;assigner, their supervisor or owner&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="2150" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-127" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-119" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-126" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-128" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Noted and shown to the supervisor&lt;/b&gt;&lt;br&gt;the task does not change" vertex="1">
+          <mxGeometry height="70" width="240" x="1840" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-129" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-126" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Yfxhon0sIM3QNwPoIWRa-128" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-130" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Supervisor confirms with one tap&lt;/b&gt;&lt;br&gt;(still being decided)" vertex="1">
+          <mxGeometry height="60" width="240" x="2140" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-131" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-126" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-130" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-132" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Same task updated&lt;/b&gt;&lt;br&gt;no duplicate, full history kept" vertex="1">
+          <mxGeometry height="60" width="240" x="2140" y="1380" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-133" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-130" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-132" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-134" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Everyone affected is told&lt;/b&gt;&lt;br&gt;new person gets the task, old person's task is withdrawn, earlier recipients get the correction" vertex="1">
+          <mxGeometry height="80" width="240" x="2140" y="1490" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-135" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-132" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-134" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-136" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Same news updated&lt;/b&gt;&lt;br&gt;the people who got it are told it replaces the earlier message" vertex="1">
+          <mxGeometry height="70" width="240" x="2440" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-137" edge="1" parent="1" source="Yfxhon0sIM3QNwPoIWRa-120" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="Yfxhon0sIM3QNwPoIWRa-136" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-138" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;align=left;spacingLeft=10;fontSize=11;" value="&lt;b&gt;Ground rules, always&lt;/b&gt;&lt;br&gt;• A photo, forwarded message or file cannot give orders. Only supervisors and the owner can assign or close work.&lt;br&gt;• If a voice note is unclear or a file is too big, the bot asks again.&lt;br&gt;• Your company's information is never shown to any other company.&lt;br&gt;• Everyone only sees what their role allows, checked before the bot looks anything up.&lt;br&gt;• Safety messages always reach a person, even when the bot stays quiet." vertex="1">
+          <mxGeometry height="200" width="440" x="40" y="1960" as="geometry" />
+        </mxCell>
+        <mxCell id="Yfxhon0sIM3QNwPoIWRa-139" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b&gt;&lt;font style=&quot;font-size:16px;&quot;&gt;Purple = people&lt;br&gt;Teal = bot&lt;br&gt;Amber dashed = still being decided&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="400" x="520" y="1960" as="geometry" />
+        </mxCell>
+      <mxCell id="fix-gate2" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Is the answer itself allowed?&lt;br&gt;(checked again before sending)" vertex="1"><mxGeometry x="1260" y="1005" width="200" height="100" as="geometry" /></mxCell><mxCell id="fix-gate2-yes" edge="1" parent="1" source="fix-gate2" target="Yfxhon0sIM3QNwPoIWRa-100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" value="Yes"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-gate2-no" edge="1" parent="1" source="fix-gate2" target="Yfxhon0sIM3QNwPoIWRa-101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="No"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1495" y="1055" /><mxPoint x="1495" y="1275" /></Array></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

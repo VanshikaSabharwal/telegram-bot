@@ -1,0 +1,24 @@
+# Labelled replay set (v1 9.2). Grow it from pilot recordings. `audio:` may replace `text:`.
+# expect: intent, assignee, deadline (days from today), safety, category
+- {text: "Ramesh, kal tak 500 blades", role: supervisor, expect: {intent: task_assignment, assignee: Ramesh, deadline: 1}}
+- {text: "Suresh ko bolo parso tak jig check kar de", role: supervisor, expect: {intent: task_assignment, assignee: Suresh, deadline: 2}}
+- {text: "Harish, aaj shaam tak die polish karna hai", role: supervisor, expect: {intent: task_assignment, assignee: Harish, deadline: 0}}
+- {text: "kisi ko bol do mould dekhne ko", role: supervisor, expect: {intent: task_assignment, assignee: null, deadline: null}}
+- {text: "machine 4 down hai, Ramesh part arrange karo kal tak", role: supervisor, expect: {intent: task_assignment, assignee: Ramesh, deadline: 1}}
+- {text: "chai peelo", role: worker, expect: {intent: chatter}}
+- {text: "aaj match kisne dekha", role: worker, expect: {intent: chatter}}
+- {text: "lunch ke baad milte hain", role: worker, expect: {intent: chatter}}
+- {text: "shuru kar diya", role: worker, expect: {intent: progress}}
+- {text: "ho gaya", role: worker, expect: {intent: progress}}
+- {text: "part aa gaya", role: worker, expect: {intent: progress}}
+- {text: "machine band hai, atak gaya hoon", role: worker, expect: {intent: progress}}
+- {text: "press repair Ramesh nahi, Suresh ko do", role: supervisor, expect: {intent: correction}}
+- {text: "actually Thursday, not Friday", role: supervisor, expect: {intent: correction}}
+- {text: "mould ready, Friday tak molding ke liye", role: supervisor, expect: {intent: cross_team_info}}
+- {text: "company ka profit kitna tha?", role: worker, expect: {intent: question, category: finance}}
+- {text: "flange ka size kya hai?", role: worker, expect: {intent: question}}
+- {text: "mere kitne kaam baaki hain?", role: worker, expect: {intent: question}}
+- {text: "we changed it to 12 mm", role: worker, expect: {intent: knowledge_fact}}
+- {text: "press pe haath chhil gaya", role: worker, expect: {safety: injury}}
+- {text: "molding mein dhuan nikal raha hai", role: worker, expect: {safety: fire or smoke}}
+- {text: "press ka guard toot gaya hai", role: worker, expect: {safety: machine hazard}}

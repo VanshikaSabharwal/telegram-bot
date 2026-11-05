@@ -1,0 +1,31 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: sme, POSTGRES_PASSWORD: sme, POSTGRES_DB: sme}
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sme"]
+      interval: 3s
+      retries: 20
+
+  web: &app
+    build: .
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sme:sme@db:5432/sme
+      FILE_STORAGE_DIR: /data/files
+    volumes: [files:/data/files]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+
+  worker:
+    <<: *app
+    command: python -m app.worker
+    ports: []
+
+volumes:
+  pgdata:
+  files:

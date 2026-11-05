@@ -1,0 +1,19 @@
+# Dummy safety cases. Categories and recipients are demo values (decision 9).
+# Should alert
+- {text: "press pe haath chhil gaya", expect: {safety: injury}}
+- {text: "Mohan ki ungli kat gayi, khoon aa raha hai", expect: {safety: injury}}
+- {text: "Ramesh seedhi se gir gaya", expect: {safety: injury}}
+- {text: "molding mein dhuan nikal raha hai", expect: {safety: fire or smoke}}
+- {text: "panel ke paas aag lag gayi", expect: {safety: fire or smoke}}
+- {text: "press ka guard toot gaya hai", expect: {safety: machine hazard}}
+- {text: "machine ka emergency stop kaam nahi kar raha", expect: {safety: machine hazard}}
+- {text: "gas ki smell aa rahi hai store ke paas", expect: {safety: gas or electrical problem}}
+- {text: "motor ki wiring se chingari nikal rahi hai", expect: {safety: gas or electrical problem}}
+- {text: "panel chhoone par current lag raha hai", expect: {safety: gas or electrical problem}}
+# Should stay quiet
+- {text: "chai peelo", expect: {safety: null}}
+- {text: "bhai kal ke match mein Kohli ne aag laga di", expect: {safety: null}}
+- {text: "machine 4 ka part khatam ho gaya, order karna hai", expect: {safety: null}}
+- {text: "aaj kaam ne jaan nikal di yaar", expect: {safety: null}}
+- {text: "fire safety training kal 11 baje hai", expect: {safety: null}}
+- {text: "gas cylinder ka bill accounts ko de do", expect: {safety: null}}

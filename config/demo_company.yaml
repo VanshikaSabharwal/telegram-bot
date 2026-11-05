@@ -1,0 +1,48 @@
+# Fictional demo company. Every policy value below is a demo value, not a decision;
+# see docs/OPEN_DECISIONS.md. Replace the chat_id values after creating the groups.
+name: Elza International
+timezone: Asia/Kolkata
+consent_recorded: true
+
+teams: [Toolroom, Molding, QC, Dispatch]
+
+people:
+  - {name: Anil Kapoor, owner: true, admin: true}
+  - {name: Vikram, teams: {Toolroom: supervisor}}
+  - {name: Deepak, teams: {Molding: supervisor}}
+  - {name: Ramesh, teams: {Toolroom: worker}}
+  - {name: Suresh, teams: {Toolroom: worker, Molding: worker}}
+  - {name: Mohan, teams: {Molding: worker}}
+  - {name: Geeta, teams: {QC: worker}}
+  - {name: Harish, teams: {Toolroom: worker}}
+
+groups:
+  - {chat_id: -1001, title: Toolroom, teams: [Toolroom]}
+  - {chat_id: -1002, title: Molding, teams: [Molding]}
+  - {chat_id: -1003, title: QC, teams: [QC]}
+  - {chat_id: -1004, title: Dispatch, teams: [Dispatch]}
+
+jobs:
+  # D7 access fixture: team label includes QC, the access list does not.
+  - name: Mould M-17
+    teams: [Toolroom, Molding, QC]
+    access_people: [Vikram, Deepak, Mohan]
+
+knowledge:
+  # D10: owner-only record.
+  - {text: "Company profit last quarter was Rs 42 lakh.", min_role: owner}
+
+policy:
+  confirmation: {assignment: auto, term_change: auto, cross_team: one_tap, info_correction: one_tap}
+  timers: {nudge_after_deadline_minutes: 1, escalate_after_nudge_minutes: 2, stalled_after_hours: 24}
+  safety:
+    categories: [injury, fire or smoke, machine hazard, gas or electrical problem]
+    # Demo values: fire before the model, so they still work in an outage.
+    keywords: [aag lagi, aag lag gayi, aag lag gyi, dhuan, dhua, smoke, blast, dhamaka, khoon, chingari, gas ki smell, current lag]
+    recipients: [team_supervisor, owner]
+  authority: {supervisor_scope: own_team, verifiers: [team_supervisor, owner]}
+  restricted_question_categories: {finance: owner}
+  noise_phrases: [ok, okay, theek hai, haan, ji]
+  # Question 5: task status lines in the group they came from, and answers when the bot is
+  # @mentioned or replied to. Confirm buttons and private answers stay in DMs.
+  group_replies: {task_updates: true, dm_tasks: true, answers: true, answers_without_mention: true}

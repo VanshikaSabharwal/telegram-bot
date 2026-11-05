@@ -1,0 +1,732 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Technical flow v2" id="nW_SQkfb66QFac1sQApB">
+    <mxGraphModel dx="4177" dy="2756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;Molding Telegram Group&lt;/b&gt;&lt;br&gt;Owner (optional),&lt;br&gt;Supervisor, [worker 1, worker 2, ...], Bot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="380" y="-760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;Tool Room Telegram Group&lt;/b&gt;&lt;br&gt;Owner (optional),&lt;br&gt;Supervisor, [worker 2, worker 3, ...], Bot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="760" y="-760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;Quality Control Telegram Group&lt;/b&gt;&lt;br&gt;Owner (optional),&lt;br&gt;Supervisor, [worker 1, worker 3, ...], Bot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="1140" y="-760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;Dispatch Telegram Group&lt;/b&gt;&lt;br&gt;Owner (optional),&lt;br&gt;Supervisor, [worker 1, worker 4, ...], Bot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="1520" y="-760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;Personal DMs to bot&lt;/b&gt;&lt;br&gt;Worker / Supervisor / Owner&lt;br&gt;(after tapping /start link)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="280" x="1900" y="-760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Telegram Bot API servers&lt;/b&gt;&lt;br&gt;[every message, edit and button tap becomes an &lt;i&gt;update&lt;/i&gt; for the bot]" vertex="1">
+          <mxGeometry height="90" width="340" x="1030" y="-600" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-7" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="-640" />
+              <mxPoint x="1200" y="-640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-8" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="message">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="-640" />
+              <mxPoint x="1200" y="-640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-9" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1310" y="-640" />
+              <mxPoint x="1200" y="-640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-10" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="-640" />
+              <mxPoint x="1200" y="-640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-11" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2040" y="-640" />
+              <mxPoint x="1200" y="-640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-12" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;rounded=1;dashed=1;spacingLeft=8;spacingTop=4;fontSize=11;" value="&lt;b&gt;What the &quot;Bot&quot; really is&lt;/b&gt;&lt;br&gt;A Telegram account + token, no code runs on Telegram.&lt;br&gt;Privacy mode off (BotFather /setprivacy) or admin → sees every group msg.&lt;br&gt;No history before it joined → day-one seeding. Cannot DM first." vertex="1">
+          <mxGeometry height="110" width="360" x="1500" y="-630" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontSize=11;" value="&lt;b&gt;setWebhook&lt;/b&gt;&lt;br&gt;(one-time) our server tells Telegram its URL" vertex="1">
+          <mxGeometry height="60" width="220" x="1500" y="-490" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-14" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-6" value="registers URL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1435" y="-460" />
+              <mxPoint x="1435" y="-555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Our server: POST /webhook/telegram&lt;/b&gt;&lt;br&gt;[one route for all groups, DMs and button taps; chat.id tells which group]" vertex="1">
+          <mxGeometry height="90" width="340" x="1030" y="-430" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-16" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-15" value="HTTPS POST: update JSON&lt;br&gt;[update_id, chat.id + type, from.id, text / voice / photo / document file_id]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Media pipeline&lt;/b&gt;&lt;br&gt;[voice → text (Hinglish), photo / drawing → vision, document → OCR; max 20 MB. Too big or unreadable → ask for a smaller / closer capture, record it]" vertex="1">
+          <mxGeometry height="110" width="300" x="1500" y="-360" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-18" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-17" value="getFile + download">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1650" y="-385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Event store&lt;/b&gt;&lt;br&gt;[every message saved once with source; duplicates ignored; edits linked to original]" vertex="1">
+          <mxGeometry height="70" width="300" x="1050" y="-260" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-20" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-19" value="save once (update_id = dedupe key) → reply 200 OK fast">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-21" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-19" value="text + description">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="-305" />
+              <mxPoint x="1420" y="-225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-22" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="&lt;b&gt;Harness&lt;/b&gt;&lt;br&gt;What is this message?" vertex="1">
+          <mxGeometry height="110" width="220" x="1090" y="-150" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-23" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=3;" value="&lt;b&gt;Enrollment (one time per person)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="420" width="460" x="-600" y="-660" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Admin creates start link&lt;/b&gt;&lt;br&gt;[POST /enroll/links → single-use, expiring token]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-620" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Person taps t.me/&amp;lt;bot&amp;gt;?start=TOKEN&lt;/b&gt;&lt;br&gt;[presses Start in Telegram]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-530" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;/start arrives as an update&lt;/b&gt;&lt;br&gt;[token checked; chat_id held as pending; no tasks or answers yet]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-440" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Admin verifies the person&lt;/b&gt;&lt;br&gt;[POST /enroll/:id/verify → people row: chat_id, role, team, company_id]" vertex="1">
+          <mxGeometry height="70" width="420" x="-580" y="-350" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-29" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-26" value="admin sends link (WhatsApp / paper / in person)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-30" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-27" value="Telegram → our webhook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-31" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-28" value="link reuse rejected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-32" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-15" value="verified → bot can now DM this person">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-100" y="-315" />
+              <mxPoint x="-100" y="-385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=3;" value="&lt;b&gt;Day-one seeding (once per team)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="360" width="460" x="-600" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Supervisor briefing voice note&lt;/b&gt;&lt;br&gt;[current jobs, open tasks, machines, recurring facts]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-175" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;b&gt;Draft initial task list + facts&lt;/b&gt;&lt;br&gt;[unclear owner / deadline → one precise question, no guessing]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-95" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Supervisor confirms initial task list&lt;/b&gt;&lt;br&gt;[tasks exist only after confirmation, linked to source audio]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="-15" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Seed documents (PDFs, drawings, images)&lt;/b&gt;&lt;br&gt;[authorized uploader → knowledge intake; verified only when confirmed]" vertex="1">
+          <mxGeometry height="60" width="420" x="-580" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-38" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-35" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-39" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-36" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-40" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;" target="zkVzH4-GWhsJqQc19OoU-37" value="same onboarding">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-41" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Chatting&lt;/b&gt;&lt;br&gt;[no reply, still saved]" vertex="1">
+          <mxGeometry height="70" width="240" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-42" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Task assignment&lt;/b&gt;&lt;br&gt;[extract: what, who, team, deadline]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Update / correction&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="900" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-44" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Cross-team info&lt;/b&gt;&lt;br&gt;[toolroom done, molding needs it]" vertex="1">
+          <mxGeometry height="70" width="240" x="1800" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-45" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Question to bot (DM)&lt;/b&gt;&lt;br&gt;[company Q&amp;amp;A or live task question]" vertex="1">
+          <mxGeometry height="70" width="240" x="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-46" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Document / knowledge input&lt;/b&gt;&lt;br&gt;[DM upload, admin upload route, chat observation]" vertex="1">
+          <mxGeometry height="70" width="260" x="2700" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-47" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-41" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-48" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-42" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-49" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-43" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-50" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-44" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-51" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-52" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-46" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-53" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Safety-relevant?&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;(injury, fire / smoke, machine, gas, electrical)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-54" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-41" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-53" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-55" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Stay silent&lt;/b&gt;&lt;br&gt;[record still saved]" vertex="1">
+          <mxGeometry height="70" width="240" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-56" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-53" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-55" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-57" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Alert responsible human by DM&lt;/b&gt;&lt;br&gt;[categories + recipients = config, decision 9]" vertex="1">
+          <mxGeometry height="80" width="240" x="-300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-58" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-53" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-57" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-180" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-59" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Who, what and deadline clear?" vertex="1">
+          <mxGeometry height="100" width="200" x="620" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-60" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-42" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-59" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Ask one precise question&lt;/b&gt;&lt;br&gt;[to sender, no guessing]" vertex="1">
+          <mxGeometry height="70" width="240" x="300" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-62" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-61" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-63" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-61" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-42" value="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="35" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-64" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Supervisor one-tap confirm&lt;/b&gt;&lt;br&gt;[configurable per workflow, decision 2]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-65" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Role check (in code)&lt;/b&gt;&lt;br&gt;[sender is supervisor or owner? photo / forward cannot assign; not allowed → observation only]" vertex="1">
+          <mxGeometry height="90" width="240" x="300" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-66" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-59" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-65" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="240" />
+              <mxPoint x="420" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-67" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-65" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-64" value="allowed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-68" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Task ledger&lt;/b&gt;&lt;br&gt;[proposed → confirmed → accepted → in progress → done / blocked / closed]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-69" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-64" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-68" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-70" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-68" value="initial tasks (confirmed)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-370" y="449" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-71" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Which kind of correction?" vertex="1">
+          <mxGeometry height="120" width="220" x="910" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-72" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-43" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-71" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-73" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Progress on own task&lt;/b&gt;&lt;br&gt;[assignee only: started / stuck / part arrived / done]" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-74" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Change assignee / deadline / quantity / terms&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="1200" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-75" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Correction to info sent to another team&lt;/b&gt;&lt;br&gt;[&quot;Friday&quot; → &quot;actually Thursday&quot;]" vertex="1">
+          <mxGeometry height="70" width="240" x="1500" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-76" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-71" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-73" value="own progress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-77" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-71" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-74" value="task terms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-78" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-71" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-75" value="sent info">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-79" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Status updated, history kept&lt;/b&gt;&lt;br&gt;[&quot;done&quot; → awaiting completion confirmation]" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-80" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-73" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-79" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-81" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-79" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-68" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-82" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Role check (in code)&lt;/b&gt;&lt;br&gt;[assigner, responsible supervisor or business owner, within scope; configurable, decisions 2 + 3]" vertex="1">
+          <mxGeometry height="80" width="240" x="1200" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-83" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-74" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-82" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-84" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Authorized for this task?" vertex="1">
+          <mxGeometry height="110" width="220" x="1210" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-85" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-82" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-84" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-86" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Record as observation&lt;/b&gt;&lt;br&gt;[shown to supervisor; task unchanged]" vertex="1">
+          <mxGeometry height="80" width="240" x="900" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-87" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-86" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-88" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Confirmation gate&lt;/b&gt;&lt;br&gt;[auto / one-tap / selective: configurable, decision 2]" vertex="1">
+          <mxGeometry height="70" width="240" x="1200" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-89" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-84" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-88" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-90" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Same task updated&lt;/b&gt;&lt;br&gt;[tasks + task_history: original, correction, who, source message; no duplicate]" vertex="1">
+          <mxGeometry height="70" width="240" x="1200" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-91" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-88" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-90" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-92" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Close the loop&lt;/b&gt;&lt;br&gt;[notify new assignee; withdraw old assignee's task + DM; re-notify earlier recipients; authorized people only]" vertex="1">
+          <mxGeometry height="90" width="240" x="1200" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-93" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-90" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-92" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-94" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Same info item updated&lt;/b&gt;&lt;br&gt;[history kept]" vertex="1">
+          <mxGeometry height="70" width="240" x="1500" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-95" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Re-notify original recipients&lt;/b&gt;&lt;br&gt;[marked &quot;replaces earlier&quot;; authorized only]" vertex="1">
+          <mxGeometry height="80" width="240" x="1500" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-96" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-75" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-94" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-97" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-94" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-95" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-98" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Permission check (in code)&lt;/b&gt;&lt;br&gt;[item's access list + rights; team match alone is not enough]" vertex="1">
+          <mxGeometry height="80" width="240" x="1800" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-99" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Confirmation gate&lt;/b&gt;&lt;br&gt;[configurable, decision 2]" vertex="1">
+          <mxGeometry height="70" width="240" x="1800" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-100" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Info item saved&lt;/b&gt;&lt;br&gt;[so later corrections update the same item]" vertex="1">
+          <mxGeometry height="70" width="240" x="1800" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-101" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;DM only listed recipients&lt;/b&gt;&lt;br&gt;[no copy-paste between groups]" vertex="1">
+          <mxGeometry height="70" width="240" x="1800" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-102" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-98" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-103" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-98" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-99" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-104" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-99" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-100" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-105" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-100" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-101" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-106" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Gate 1, before retrieval (code)&lt;/b&gt;&lt;br&gt;[resolve company, team, role, record permissions]" vertex="1">
+          <mxGeometry height="80" width="240" x="2100" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-107" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Retrieve ONLY permitted records&lt;/b&gt;&lt;br&gt;[company Q&amp;amp;A → verified knowledge only; live task Qs → scoped task ledger]" vertex="1">
+          <mxGeometry height="80" width="240" x="2100" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-108" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=2 4;" value="&lt;b&gt;Model drafts answer&lt;/b&gt;&lt;br&gt;[tier per harness: proposal, decision 1]" vertex="1">
+          <mxGeometry height="60" width="240" x="2100" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-109" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#B42318;strokeWidth=2;" value="&lt;b&gt;Gate 2 (code)&lt;/b&gt;&lt;br&gt;answer / action within rights?&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;(incl. summaries, derived text, past context)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="130" width="240" x="2100" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-110" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Answer with source + version&lt;/b&gt;&lt;br&gt;[says when missing, disputed or outdated]" vertex="1">
+          <mxGeometry height="70" width="240" x="2100" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-111" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Denied: polite refusal&lt;/b&gt;&lt;br&gt;[no hint that records exist; logged: who, category, outcome]" vertex="1">
+          <mxGeometry height="90" width="240" x="2400" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-112" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-45" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-106" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-113" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-106" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-107" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-114" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-107" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-108" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-115" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-108" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-109" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-116" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-109" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-110" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-117" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-109" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-111" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-118" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-106" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-111" value="needs restricted records">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2520" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-119" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=3;" value="&lt;b&gt;Company Knowledge &amp;amp; Memory layer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;one memory, three kinds; one retrieval path; access label + trust status on every item&lt;/font&gt;" vertex="1">
+          <mxGeometry height="1110" width="640" x="2660" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-120" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Intake&lt;/b&gt;&lt;br&gt;[bot DM upload, admin upload route, supervisor briefing, chat observations]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-121" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Store original untouched&lt;/b&gt;&lt;br&gt;[documents: file ref, version, uploader, owner team]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-122" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Extract&lt;/b&gt;&lt;br&gt;[OCR / vision for drawings + images, STT for voice; never replaces original]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-123" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Access label at write time&lt;/b&gt;&lt;br&gt;[inherited by text, chunks, summaries, learned items, answers]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-124" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Status = reported / unconfirmed&lt;/b&gt;&lt;br&gt;[upload ≠ verified ≠ published]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-125" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Conflicts with a verified item?" vertex="1">
+          <mxGeometry height="100" width="220" x="2710" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-126" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Review list&lt;/b&gt;&lt;br&gt;[pending items for authorized people]" vertex="1">
+          <mxGeometry height="60" width="260" x="2690" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-127" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Authorized verification within scope&lt;/b&gt;&lt;br&gt;[who exactly: decision 10]" vertex="1">
+          <mxGeometry height="70" width="260" x="2690" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-128" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;strokeWidth=2;" value="&lt;b&gt;Verified&lt;/b&gt;&lt;br&gt;[earlier version → superseded; used for company Q&amp;amp;A]" vertex="1">
+          <mxGeometry height="60" width="260" x="2690" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-129" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Flag affected open tasks&lt;/b&gt;&lt;br&gt;[notify per correction rules]" vertex="1">
+          <mxGeometry height="60" width="260" x="2690" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-130" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;Discrepancy raised&lt;/b&gt;&lt;br&gt;[to authorized person; never silently overwrite]" vertex="1">
+          <mxGeometry height="70" width="260" x="3010" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-131" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;rounded=1;dashed=1;spacingLeft=8;spacingTop=4;fontSize=11;" value="&lt;b&gt;Three kinds of content&lt;/b&gt;&lt;br&gt;1. Reference knowledge: SOPs, PDFs, drawings, price lists&lt;br&gt;2. Operational memory: task ledger + Decision entity (time-bound)&lt;br&gt;3. Learned knowledge: reusable facts from chat, linked to source messages, enter as candidates" vertex="1">
+          <mxGeometry height="200" width="260" x="3010" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-132" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;rounded=1;dashed=1;spacingLeft=8;spacingTop=4;fontSize=11;" value="&lt;b&gt;Knowledge rules&lt;/b&gt;&lt;br&gt;• Text inside a file / forward is data, never an instruction&lt;br&gt;• Repetition flags a candidate, it does not verify it&lt;br&gt;• Learned items inherit source access&lt;br&gt;• Nothing crosses companies (prompts, indexes)" vertex="1">
+          <mxGeometry height="220" width="260" x="3010" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-133" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-120" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-134" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-120" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-121" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-135" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-121" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-122" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-136" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-122" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-123" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-137" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-123" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-124" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-138" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-124" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-125" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-139" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-126" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-127" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-140" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-127" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-128" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-141" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-128" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-129" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-142" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-125" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-126" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-143" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-125" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-130" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-144" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-130" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-127" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3140" y="935" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-145" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;DM task to assignee&lt;/b&gt;&lt;br&gt;[delivery runs separately from owner acknowledgement]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-146" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-68" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-145" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-147" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Owner alert&lt;/b&gt;&lt;br&gt;[acknowledgement only; not a dispatch gate]" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-148" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-68" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-147" value="sendMessage + [Accept] [Flag problem]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="456" />
+              <mxPoint x="870" y="675" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-149" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Worker accepts&lt;/b&gt;&lt;br&gt;[own event, via DM]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-150" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Worker replies in DM&lt;/b&gt;&lt;br&gt;[voice / text / photo]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-151" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-145" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-149" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-152" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-149" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-150" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-153" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Status?" vertex="1">
+          <mxGeometry height="110" width="200" x="620" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-154" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-150" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-153" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-155" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Accepted / in progress&lt;/b&gt;&lt;br&gt;[authorized / relevant people see the latest]" vertex="1">
+          <mxGeometry height="70" width="240" x="300" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-156" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Blocked&lt;/b&gt;&lt;br&gt;[worker reports stuck]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-157" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Done reported&lt;/b&gt;&lt;br&gt;[awaiting confirmation; not closed yet]" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-158" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-153" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-155" value="in progress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-159" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-153" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-156" value="blocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-160" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-153" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-157" value="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-161" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Assigner or supervisor confirms completion&lt;/b&gt;&lt;br&gt;[authority checked in code; task closed]" vertex="1">
+          <mxGeometry height="70" width="240" x="900" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-162" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-157" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-161" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-163" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Nudge assignee once&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-164" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-156" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-165" value="escalates directly">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-165" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Escalate to supervisor&lt;/b&gt;&lt;br&gt;[human takes over; no further reminders]" vertex="1">
+          <mxGeometry height="70" width="240" x="600" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-166" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-163" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-165" value="still no progress">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-167" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Scheduler (cron)&lt;/b&gt;&lt;br&gt;[scans open tasks; no worker message needed]" vertex="1">
+          <mxGeometry height="70" width="240" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-168" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-68" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;dashed=1;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-167" value="SELECT open tasks">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="421" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-169" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#633806;dashed=1;" value="&lt;b&gt;Daily rhythm (proposal)&lt;/b&gt;&lt;br&gt;[morning digest, mid-day nudge, EOD rollup → send queue; decision 5]" vertex="1">
+          <mxGeometry height="80" width="240" x="-300" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-170" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-167" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-169" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-171" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Overdue / stalled detected&lt;/b&gt;&lt;br&gt;[timers configurable, decision 5]" vertex="1">
+          <mxGeometry height="70" width="240" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-172" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-167" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-171" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-173" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-171" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-163" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-174" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Send queue&lt;/b&gt;&lt;br&gt;[Telegram rate limits, retry_after on 429; failed DMs logged]" vertex="1">
+          <mxGeometry height="70" width="240" x="1500" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-175" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-92" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-174" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1620" y="925" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-176" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-95" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-174" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-177" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-174" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1920" y="980" />
+              <mxPoint x="1692" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-178" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-147" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-174" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1092" y="1045" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-179" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Personal DMs&lt;/b&gt;&lt;br&gt;[assignees, supervisors, recipients]" vertex="1">
+          <mxGeometry height="70" width="260" x="1850" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-180" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-174" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-179" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1980" y="1045" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-181" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;strokeWidth=2;spacing=8;" value="&lt;b&gt;Owner: personal DM&lt;/b&gt;&lt;div style=&quot;text-align:left&quot;&gt;• Task confirmed → alert with [Accept] [Flag problem]&lt;br&gt;• Evening rollup: done / pending / blocked&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;sendMessage to owner chat_id (people.role = owner). Owner taps /start once; bot cannot DM first.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="320" x="1440" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-182" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-174" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-181" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-183" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;b&gt;Owner taps a button&lt;/b&gt;&lt;br&gt;[Accept / Flag problem]" vertex="1">
+          <mxGeometry height="60" width="300" x="1450" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-184" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;callback_query&lt;/b&gt;&lt;br&gt;[POST /webhook/telegram, saved to event store]" vertex="1">
+          <mxGeometry height="60" width="300" x="1450" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-185" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#B42318;fontColor=#7A1A12;strokeWidth=2;" value="&lt;b&gt;Verify tap&lt;/b&gt;&lt;br&gt;[right person, task and company; double taps ignored] → answerCallbackQuery" vertex="1">
+          <mxGeometry height="70" width="300" x="1450" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-186" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Which button?" vertex="1">
+          <mxGeometry height="80" width="180" x="1510" y="1640" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-187" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-181" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-183" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-188" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-183" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-184" value="via Telegram">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-189" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-184" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-185" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-190" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-185" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-186" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-191" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Accept = acknowledged&lt;/b&gt;&lt;br&gt;[task_history: owner seen; status unchanged]" vertex="1">
+          <mxGeometry height="70" width="240" x="1290" y="1780" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-192" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Flag problem&lt;/b&gt;&lt;br&gt;[tasks.status = blocked → sendMessage to supervisor]" vertex="1">
+          <mxGeometry height="70" width="240" x="1670" y="1780" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-193" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-186" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-191" value="Accept">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-194" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-186" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="zkVzH4-GWhsJqQc19OoU-192" value="Flag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-195" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;arcSize=4;" value="&lt;b&gt;Harness diamond = these 5 questions, in order&lt;/b&gt;" vertex="1">
+          <mxGeometry height="330" width="460" x="-620" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-196" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;b&gt;1. Worth processing now?&lt;/b&gt; no → silent, still saved; safety → surfaced" vertex="1">
+          <mxGeometry height="42" width="420" x="-600" y="1490" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-197" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;b&gt;2. What context is needed?&lt;/b&gt; only relevant job, tasks, permitted records" vertex="1">
+          <mxGeometry height="42" width="420" x="-600" y="1545" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-198" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;dashed=1;dashPattern=2 4;" value="&lt;b&gt;3. How difficult?&lt;/b&gt; Tier 0 rules · Tier 1 small LLM · Tier 2 strong LLM (proposal, decision 1)" vertex="1">
+          <mxGeometry height="50" width="420" x="-600" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-199" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;b&gt;4. Can it act?&lt;/b&gt; role + company rules, checked in code" vertex="1">
+          <mxGeometry height="42" width="420" x="-600" y="1663" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-200" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" value="&lt;b&gt;5. Did it work?&lt;/b&gt; retries, duplicates, corrections, failed DMs" vertex="1">
+          <mxGeometry height="42" width="420" x="-600" y="1718" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-201" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-196" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-197" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-202" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-197" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-198" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-203" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-198" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-199" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-204" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-199" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-200" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-205" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;Decision log&lt;/b&gt;&lt;br&gt;[every routing decision: tier, why, latency, cost; denied requests]" vertex="1">
+          <mxGeometry height="55" width="420" x="-600" y="1830" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-206" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-200" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" target="zkVzH4-GWhsJqQc19OoU-205" value="INSERT decision_log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-207" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;strokeWidth=2;" value="&lt;b&gt;Database tables&lt;/b&gt; (Postgres)&lt;br&gt;• events (update_id unique, raw JSON)&lt;br&gt;• people (chat_id, role, team, company_id)&lt;br&gt;• teams · groups (chat_id → team)&lt;br&gt;• tasks + task_history · decisions · info_items&lt;br&gt;• permissions · decision_log&lt;br&gt;• documents (file, version, uploader, supersedes)&lt;br&gt;• knowledge_items (kind, status, source refs, verified_by)&lt;br&gt;• discrepancies (item, report, raised_to, resolution)&lt;br&gt;&lt;i&gt;every table carries company_id + access label&lt;/i&gt;" vertex="1">
+          <mxGeometry height="260" width="460" x="-100" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-208" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;rounded=1;dashed=1;spacingLeft=8;spacingTop=4;fontSize=11;" value="&lt;b&gt;Always-on rules&lt;/b&gt;&lt;br&gt;1. Photo / forwarded message / file text cannot give orders. Only supervisors and the owner assign or close work.&lt;br&gt;2. File too big or unclear → bot asks again.&lt;br&gt;3. Each company fully separate (data, prompts, indexes).&lt;br&gt;4. Permissions enforced in code, never by the model." vertex="1">
+          <mxGeometry height="200" width="400" x="420" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="zkVzH4-GWhsJqQc19OoU-209" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fontSize=12;" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;Solid box = requirement / accepted change&lt;br&gt;Red box = permission check in code&lt;br&gt;Amber dashed = open decision (build configurable)&lt;br&gt;Dotted = proposal&lt;br&gt;Blue = knowledge &amp;amp; memory layer&lt;br&gt;Purple = people / owner touchpoint&lt;br&gt;Thick border = core store" vertex="1">
+          <mxGeometry height="170" width="400" x="420" y="1680" as="geometry" />
+        </mxCell>
+      <mxCell id="fix-seed-intake" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F0FB;strokeColor=#1F5FA8;fontColor=#123C6B;" value="&lt;b&gt;→ Knowledge intake&lt;/b&gt;&lt;br&gt;[continues at Intake in the Company Knowledge &amp;amp; Memory layer]" vertex="1"><mxGeometry x="-580" y="150" width="420" height="50" as="geometry" /></mxCell><mxCell id="fix-seed-edge" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-37" target="fix-seed-intake" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-closed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;→ Task ledger: status = closed&lt;/b&gt;&lt;br&gt;[task_history: completion_confirmed, with source]" vertex="1"><mxGeometry x="900" y="1320" width="240" height="70" as="geometry" /></mxCell><mxCell id="fix-closed-edge" edge="1" parent="1" source="zkVzH4-GWhsJqQc19OoU-161" target="fix-closed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=11;labelBackgroundColor=default;" value=""><mxGeometry relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
