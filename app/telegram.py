@@ -18,11 +18,14 @@ class TelegramError(Exception):
 
 class TelegramClient:
     def __init__(self) -> None:
-        self.token = get_settings().telegram_bot_token
+        settings = get_settings()
+        self.token = settings.telegram_bot_token
+        # Telegram itself, or any server with the same Bot API (such as our chat app).
+        self.base = settings.telegram_api_base.rstrip("/")
         self.http = httpx.Client(timeout=40)
 
     def _call(self, method: str, **params) -> dict:
-        response = self.http.post(f"https://api.telegram.org/bot{self.token}/{method}", json=params)
+        response = self.http.post(f"{self.base}/bot{self.token}/{method}", json=params)
         body = response.json()
         if not body.get("ok"):
             retry_after = (body.get("parameters") or {}).get("retry_after")
@@ -47,7 +50,7 @@ class TelegramClient:
 
     def download_file(self, file_id: str) -> bytes:
         info = self._call("getFile", file_id=file_id)
-        url = f"https://api.telegram.org/file/bot{self.token}/{info['file_path']}"
+        url = f"{self.base}/file/bot{self.token}/{info['file_path']}"
         response = self.http.get(url)
         response.raise_for_status()
         return response.content

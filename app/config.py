@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     telegram_bot_token: str = ""
     telegram_bot_username: str = ""
     telegram_webhook_secret: str = ""
+    # Change to the chat app's address (e.g. http://localhost:8100) to run the bot there.
+    telegram_api_base: str = "https://api.telegram.org"
     admin_api_key: str = "change-me"
 
     # periskope details
