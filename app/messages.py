@@ -4,8 +4,8 @@ PENDING_APPROVAL = "Aapka access abhi approve nahi hua hai. Admin ke approve kar
 WELCOME = "Namaste {name}! Aapka account approve ho gaya. Ab aapke kaam yahan milenge."
 LINK_INVALID = "Yeh link kaam nahi kar raha. Admin se naya link maangein."
 LINK_ACCEPTED = "Shukriya {name}. Admin ke approve karte hi aapko message milega."
-ALREADY_ENROLLED = ("Yeh Telegram account abhi {name} ke naam se juda hai, isliye yeh link kaam nahi karega. "
-                    "Ek Telegram account ek hi vyakti ho sakta hai. Naye naam se judna ho to admin pehle {name} "
+ALREADY_ENROLLED = ("Yeh account abhi {name} ke naam se juda hai, isliye yeh link kaam nahi karega. "
+                    "Ek account ek hi vyakti ho sakta hai. Naye naam se judna ho to admin pehle {name} "
                     "ko deactivate ya delete kare, phir yahi link dobara kholiye.")
 NOT_ENROLLED = "Aap abhi registered nahi hain. Admin se start link maangein."
 DEACTIVATED = "Aapka access band kar diya gaya hai. Zaroorat ho to admin se baat karein."

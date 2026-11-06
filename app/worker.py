@@ -1,5 +1,6 @@
 """Background process: harness, send queue and scheduler. Run with
-`python -m app.worker`; add --poll in local dev to read Telegram by getUpdates."""
+`python -m app.worker`; add --poll in local dev to read Telegram by getUpdates. WhatsApp
+(PLATFORM=whatsapp) only arrives by webhook, so --poll does nothing there."""
 import logging
 import sys
 import threading
@@ -11,6 +12,7 @@ from app import harness, ingest, outbox, scheduler
 from app.ai import get_ai
 from app.config import get_settings
 from app.db import SessionLocal
+from app.messenger import get_client, is_whatsapp
 from app.telegram import TelegramClient
 
 log = logging.getLogger("worker")
@@ -37,11 +39,14 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO)
     logging.getLogger("httpx").setLevel(logging.WARNING)  # its URLs contain the bot token
     settings = get_settings()
-    ai, telegram = get_ai(), TelegramClient()
+    ai, telegram = get_ai(), get_client()  # "telegram" is whichever chat platform is set
     with SessionLocal() as session:
         harness.recover_stale(session)
     if "--poll" in sys.argv:
-        threading.Thread(target=poll_telegram, args=(TelegramClient(),), daemon=True).start()
+        if is_whatsapp():
+            log.info("PLATFORM=whatsapp: messages come by webhook (/webhook/whatsapp), not polling")
+        else:
+            threading.Thread(target=poll_telegram, args=(TelegramClient(),), daemon=True).start()
     last_tick = 0.0
     while True:
         try:

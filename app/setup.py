@@ -40,7 +40,7 @@ def load_company(session: Session, path: str, ai: AIProvider) -> Company:
         people[entry["name"]] = person
     session.flush()
     for entry in data.get("groups", []):
-        session.add(Group(company_id=company.id, chat_id=entry["chat_id"], title=entry["title"],
+        session.add(Group(company_id=company.id, chat_id=str(entry["chat_id"]), title=entry["title"],
                           team_ids=[teams[t].id for t in entry["teams"]]))
     for entry in data.get("jobs", []):
         session.add(Job(

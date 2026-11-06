@@ -16,6 +16,10 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://sme:sme@db:5432/sme
       FILE_STORAGE_DIR: /data/files
+      PERISKOPE_API_KEY: ${PERISKOPE_API_KEY:-}
+      PERISKOPE_PHONE: ${PERISKOPE_PHONE:-}
+      WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET:-}
+      PLATFORM: ${PLATFORM:-whatsapp}
     volumes: [files:/data/files]
     depends_on:
       db: {condition: service_healthy}

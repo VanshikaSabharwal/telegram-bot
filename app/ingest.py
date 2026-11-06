@@ -1,4 +1,5 @@
-"""Turns a raw Telegram update into one saved event. Fast and model-free, so the
+"""Turns a raw Telegram update (WhatsApp messages arrive in the same shape, see
+whatsapp_adapter) into one saved event. Fast and model-free, so the
 webhook can answer 200 at once; the worker does the thinking."""
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
@@ -56,9 +57,16 @@ def parse(update: dict) -> dict:
     }
 
 
+def _text_id(value) -> str | None:
+    """Ids are stored as text: Telegram's numbers and WhatsApp's "...@c.us" alike."""
+    return None if value is None else str(value)
+
+
 def save_update(session: Session, update: dict) -> bool:
     """Save once. Returns False for a duplicate delivery."""
     fields = parse(update)
+    for key in ("chat_id", "message_id", "from_user_id"):
+        fields[key] = _text_id(fields[key])
     is_group = fields["chat_type"] in ("group", "supergroup")
     person = None
     if fields["from_user_id"] is not None:
@@ -98,7 +106,7 @@ def save_update(session: Session, update: dict) -> bool:
         ).limit(1))
 
     created = session.execute(insert(Event).values(
-        id=new_id(), update_id=update["update_id"], company_id=company_id,
+        id=new_id(), update_id=_text_id(update["update_id"]), company_id=company_id,
         person_id=person.id if person else None, raw=raw, state=state, attempts=0,
         is_forward=fields.pop("is_forward"), edit_of=edit_of,
         received_at=clock.now(session), **fields,

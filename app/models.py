@@ -5,7 +5,7 @@ from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
-    BigInteger, Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text,
+    Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text,
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
@@ -55,8 +55,10 @@ class Person(Base):
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
     # invited -> pending (tapped link) -> active; inactive when an admin removes access
     status: Mapped[str] = mapped_column(String(20), default="invited")
-    telegram_user_id: Mapped[int | None] = mapped_column(BigInteger, unique=True)
-    chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    # The chat platform's ids, as text: Telegram numbers or WhatsApp "91...@c.us". The
+    # column keeps its Telegram name; it holds the WhatsApp sender id on that platform.
+    telegram_user_id: Mapped[str | None] = mapped_column(String(100), unique=True)
+    chat_id: Mapped[str | None] = mapped_column(String(100))
     memberships: Mapped[list["Membership"]] = relationship(
         lazy="selectin", cascade="all, delete-orphan"
     )
@@ -88,7 +90,7 @@ class Group(Base):
     __tablename__ = "groups"
     id: Mapped[str] = pk()
     company_id: Mapped[str | None] = company_fk(nullable=True)
-    chat_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    chat_id: Mapped[str] = mapped_column(String(100), unique=True)  # Telegram id or "...@g.us"
     title: Mapped[str] = mapped_column(String(200), default="")
     team_ids: Mapped[list] = mapped_column(JSONB, default=list)
 
@@ -98,13 +100,13 @@ class Event(Base):
     __tablename__ = "events"
     __table_args__ = (Index("ix_events_chat_msg", "chat_id", "message_id"),)
     id: Mapped[str] = pk()
-    update_id: Mapped[int] = mapped_column(BigInteger, unique=True)
+    update_id: Mapped[str] = mapped_column(String(200), unique=True)
     company_id: Mapped[str | None] = company_fk(nullable=True)
     person_id: Mapped[str | None] = mapped_column(ForeignKey("people.id"))
-    chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    chat_id: Mapped[str | None] = mapped_column(String(100))
     chat_type: Mapped[str | None] = mapped_column(String(20))
-    message_id: Mapped[int | None] = mapped_column(BigInteger)
-    from_user_id: Mapped[int | None] = mapped_column(BigInteger)
+    message_id: Mapped[str | None] = mapped_column(String(200))
+    from_user_id: Mapped[str | None] = mapped_column(String(100))
     kind: Mapped[str] = mapped_column(String(20))  # text voice photo video document callback edit service
     text: Mapped[str | None] = mapped_column(Text)
     file_id: Mapped[str | None] = mapped_column(String(300))
@@ -319,7 +321,7 @@ class Outbox(Base):
     id: Mapped[str] = pk()
     company_id: Mapped[str] = company_fk()
     person_id: Mapped[str | None] = mapped_column(ForeignKey("people.id"))
-    chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    chat_id: Mapped[str | None] = mapped_column(String(100))
     text: Mapped[str] = mapped_column(Text)
     buttons: Mapped[list] = mapped_column(JSONB, default=list)
     dedupe_key: Mapped[str] = mapped_column(String(200), unique=True)
@@ -329,6 +331,17 @@ class Outbox(Base):
     next_attempt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     error: Mapped[str | None] = mapped_column(Text)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ButtonChoice(Base):
+    """WhatsApp has no inline buttons, so each button goes out as a number ("1 = Approve").
+    A reply of just that number in the same chat is read back as the button's data."""
+    __tablename__ = "button_choices"
+    id: Mapped[str] = pk()
+    chat_id: Mapped[str] = mapped_column(String(100), index=True)
+    number: Mapped[int] = mapped_column(Integer)
+    data: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class ClockState(Base):

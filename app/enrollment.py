@@ -26,10 +26,13 @@ def create_link(session: Session, person: Person) -> str:
         expires_at=clock.now(session) + timedelta(hours=ttl),
     ))
     session.flush()
-    return f"https://t.me/{get_settings().telegram_bot_username}?start={token}"
+    settings = get_settings()
+    if settings.platform == "whatsapp":  # opens a chat with the bot, "START <token>" typed in
+        return f"https://wa.me/{settings.periskope_phone.lstrip('+')}?text=START%20{token}"
+    return f"https://t.me/{settings.telegram_bot_username}?start={token}"
 
 
-def redeem(session: Session, token: str, telegram_user_id: int, chat_id: int) -> Person | None:
+def redeem(session: Session, token: str, telegram_user_id: str, chat_id: str) -> Person | None:
     """Ties a Telegram account to a roster record, pending approval. None if rejected."""
     link = session.scalar(
         select(EnrollmentLink).where(EnrollmentLink.token_hash == _hash(token)).with_for_update()

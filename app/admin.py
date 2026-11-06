@@ -65,7 +65,7 @@ def _person(session: Session, company_id: str, person_id: str) -> Person:
 
 
 class GroupMap(BaseModel):
-    chat_id: int
+    chat_id: str | int  # Telegram number or WhatsApp "...@g.us"; stored as text
     team_names: list[str]
 
 
@@ -302,7 +302,7 @@ def reactivate(company_id: str, person_id: str, session: Session = Depends(get_s
 
 @router.post("/{company_id}/groups")
 def map_group(company_id: str, body: GroupMap, session: Session = Depends(get_session)):
-    group = session.scalar(select(Group).where(Group.chat_id == body.chat_id))
+    group = session.scalar(select(Group).where(Group.chat_id == str(body.chat_id)))
     if group is None or group.company_id not in (None, company_id):
         raise HTTPException(404)
     teams = {t.name: t.id for t in session.scalars(select(Team).where(Team.company_id == company_id))}

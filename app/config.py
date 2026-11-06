@@ -12,6 +12,13 @@ class Settings(BaseSettings):
     telegram_webhook_secret: str = ""
     admin_api_key: str = "change-me"
 
+    # periskope details
+    periskope_api_key: str = ""
+    periskope_phone: str = ""          # bot ka WhatsApp number, jaise "919876543210"
+    whatsapp_webhook_secret: str = ""
+    platform: str = "whatsapp"         # "telegram" | "whatsapp"
+
+
     ai_provider: str = "gemini"  # gemini | fake
     gemini_api_key: str = ""
     # Model choice is open decision 1, so these are settings, not code.

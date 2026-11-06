@@ -6,7 +6,7 @@ from sqlalchemy import case, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app import clock
+from app import choices, clock
 from app.models import Outbox, Person, ReviewItem, new_id
 from app.telegram import TelegramError
 
@@ -27,7 +27,7 @@ def _split(text: str) -> list[str]:
     return [*parts, text]
 
 
-def _insert(session: Session, company_id: str, person_id: str | None, chat_id: int | None, text: str,
+def _insert(session: Session, company_id: str, person_id: str | None, chat_id: str | None, text: str,
             dedupe_key: str, buttons: list | None, category: str) -> None:
     parts = _split(text)
     for index, part in enumerate(parts):
@@ -48,7 +48,7 @@ def queue(
     _insert(session, company_id, person.id, person.chat_id, text, dedupe_key, buttons, category)
 
 
-def queue_group(session: Session, company_id: str, chat_id: int, text: str, dedupe_key: str,
+def queue_group(session: Session, company_id: str, chat_id: str, text: str, dedupe_key: str,
                 category: str = "group", buttons: list | None = None) -> None:
     """Queue a group post. Anyone there can tap a button, so the tap handler must check
     who tapped (pending actions check the approver)."""
@@ -58,7 +58,7 @@ def queue_group(session: Session, company_id: str, chat_id: int, text: str, dedu
 DOCUMENT = "document"
 
 
-def queue_group_document(session: Session, company_id: str, chat_id: int, file_id: str, caption: str,
+def queue_group_document(session: Session, company_id: str, chat_id: str, file_id: str, caption: str,
                          dedupe_key: str) -> None:
     """Queue a file for a group, with the caption as its text. A document post has no
     buttons, so its Telegram file_id rides in that column (read back in drain)."""
@@ -93,10 +93,16 @@ def drain(session: Session, telegram, limit: int = 25) -> int:
             continue
         try:
             file_id = (row.buttons or [{}])[0].get("document") if row.category == DOCUMENT else None
+            buttons = None if row.category == DOCUMENT else row.buttons or None
+            text = row.text
+            if buttons and not getattr(telegram, "supports_buttons", True):
+                # WhatsApp: the buttons become numbered lines, read back by choices.resolve.
+                text += choices.render(session, row.chat_id, buttons, now)
+                buttons = None
             if file_id and hasattr(telegram, "send_document"):
-                telegram.send_document(row.chat_id, file_id, row.text)
+                telegram.send_document(row.chat_id, file_id, text)
             else:
-                telegram.send_message(row.chat_id, row.text, None if row.category == DOCUMENT else row.buttons or None)
+                telegram.send_message(row.chat_id, text, buttons)
             row.state, row.sent_at = "sent", now
             sent += 1
             # TEMP console trace for manual testing.

@@ -25,6 +25,9 @@ from app.models import (
 )
 
 log = logging.getLogger(__name__)
+# WhatsApp has no /start: the start link opens a chat with "START <token>" typed in. Only
+# a token-shaped word counts, so "start kar diya" is never read as enrollment.
+START_LINK = re.compile(r"^start\s+[A-Za-z0-9_-]{24,}$", re.IGNORECASE)
 MAX_ATTEMPTS = 4
 RETRY_BASE_SECONDS = 30  # 30s, 2m, 8m: long enough to ride out a provider outage
 STALE_CLAIM = timedelta(minutes=10)
@@ -112,7 +115,7 @@ def handle_event(session: Session, ai: AIProvider, telegram, event: Event) -> No
 
     is_dm = event.chat_type == "private"
     text = (event.text or "").strip()
-    if is_dm and text.startswith("/start"):
+    if is_dm and (text.startswith("/start") or START_LINK.match(text)):
         return _handle_start(session, telegram, event, text)
 
     person = session.get(Person, event.person_id) if event.person_id else None
@@ -623,7 +626,7 @@ def _handle_start(session: Session, telegram, event: Event, text: str) -> None:
     outbox.queue(session, person.company_id, person, msg.LINK_ACCEPTED.format(name=person.name), f"start:{event.id}")
 
 
-def _direct(telegram, chat_id: int, text: str) -> None:
+def _direct(telegram, chat_id: str, text: str) -> None:
     """For people with no company yet, so there is no tenant for the outbox row."""
     _safe(telegram.send_message, chat_id, text)
 

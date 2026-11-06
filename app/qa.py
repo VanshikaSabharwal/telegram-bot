@@ -28,21 +28,25 @@ HISTORY_WINDOW = timedelta(minutes=30)
 
 
 def addressed_to_bot(event) -> bool:
-    """An @mention of the bot, or a reply to one of its messages."""
+    """An @mention of the bot, or a reply to one of its messages. On WhatsApp the adapter
+    has already worked this out from the tags and the quoted message."""
+    message = event.raw.get("message") or {}
+    if message.get("bot_mentioned"):
+        return True
     username = get_settings().telegram_bot_username.lower()
     if not username:
         return False
-    message = event.raw.get("message") or {}
     replied = (message.get("reply_to_message") or {}).get("from") or {}
     return f"@{username}" in (event.text or "").lower() or (
         bool(replied.get("is_bot")) and (replied.get("username") or "").lower() == username)
 
 
 def without_mention(text: str) -> str:
-    username = get_settings().telegram_bot_username
-    if not username:
-        return text
-    return " ".join(re.sub(rf"@{re.escape(username)}\b", " ", text, flags=re.IGNORECASE).split())
+    """The text without the bot's tag: "@demo_bot" on Telegram, "@919876543210" on WhatsApp."""
+    settings = get_settings()
+    for name in filter(None, [settings.telegram_bot_username, settings.periskope_phone.lstrip("+")]):
+        text = re.sub(rf"@\+?{re.escape(name)}\b", " ", text, flags=re.IGNORECASE)
+    return " ".join(text.split())
 
 
 def _in_group(ctx: Ctx) -> bool:
