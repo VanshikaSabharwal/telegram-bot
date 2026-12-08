@@ -8,7 +8,7 @@ import time
 
 import httpx
 
-from app import harness, ingest, outbox, scheduler
+from app import harness, ingest, outbox, roster, scheduler
 from app.ai import get_ai
 from app.config import get_settings
 from app.db import SessionLocal
@@ -19,10 +19,15 @@ log = logging.getLogger("worker")
 
 
 def poll_telegram(client: TelegramClient) -> None:
-    client.delete_webhook()
     offset = None
+    webhook_cleared = False
     while True:
         try:
+            # Inside the retry: if the chat app (or Telegram) is down when the worker starts,
+            # this thread must wait for it, not die and leave the worker deaf.
+            if not webhook_cleared:
+                client.delete_webhook()
+                webhook_cleared = True
             for update in client.get_updates(offset):
                 offset = update["update_id"] + 1
                 with SessionLocal() as session:
@@ -30,6 +35,10 @@ def poll_telegram(client: TelegramClient) -> None:
         except httpx.TimeoutException:
             # Telegram did not answer in time; unread updates wait for the next call.
             log.warning("polling timed out, retrying")
+        except httpx.ConnectError:
+            # The chat app (or Telegram) is not up yet, or restarting: one line, not a traceback.
+            log.warning("can't reach %s yet, retrying in 3s", getattr(client, "base", "the chat platform"))
+            time.sleep(3)
         except Exception:
             log.exception("polling failed")
             time.sleep(3)
@@ -46,7 +55,8 @@ def main() -> None:
         if is_whatsapp():
             log.info("PLATFORM=whatsapp: messages come by webhook (/webhook/whatsapp), not polling")
         else:
-            threading.Thread(target=poll_telegram, args=(TelegramClient(),), daemon=True).start()
+            # Telegram, or the chat app (which answers getUpdates the same way).
+            threading.Thread(target=poll_telegram, args=(get_client(),), daemon=True).start()
     last_tick = 0.0
     while True:
         try:
@@ -56,11 +66,18 @@ def main() -> None:
                 if time.monotonic() - last_tick >= settings.scheduler_interval_seconds:
                     scheduler.tick(session, ai)
                     harness.recover_stale(session)
+                    roster.sync_all(session, telegram)  # chat app: roles from groups
                     last_tick = time.monotonic()
+        except httpx.ConnectError:
+            log.warning("can't reach the chat platform; work waits and is retried")
+            time.sleep(3)
         except Exception:
             log.exception("worker loop failed")
         time.sleep(settings.worker_poll_seconds)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        log.info("worker stopped")  # Ctrl+C: a normal stop, not an error

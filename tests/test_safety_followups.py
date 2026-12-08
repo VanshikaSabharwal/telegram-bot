@@ -78,7 +78,7 @@ def test_image_sent_as_file_is_safety_checked(world):
 def test_pdf_from_worker_still_needs_a_supervisor(world):
     world.enroll_all()
     world.media("Ramesh", TOOLROOM, "document", b"%PDF")
-    assert msg.UPLOAD_NOT_ALLOWED in world.messages_to("Ramesh")
+    assert "approval ke liye" in world.messages_to("Ramesh")[-1]
 
 
 # ---- task answers ----

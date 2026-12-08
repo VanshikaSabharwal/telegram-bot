@@ -10,15 +10,23 @@ class Settings(BaseSettings):
     telegram_bot_token: str = ""
     telegram_bot_username: str = ""
     telegram_webhook_secret: str = ""
-    # Change to the chat app's address (e.g. http://localhost:8100) to run the bot there.
     telegram_api_base: str = "https://api.telegram.org"
     admin_api_key: str = "change-me"
+
+    # Where the bot runs. "chatapp" (default): our own chat app, where it is the built-in
+    # assistant; it uses the Telegram settings above, with the app's SYSTEM_BOT_TOKEN as the
+    # token. "whatsapp": Periskope. "telegram": Telegram itself.
+    platform: str = "chatapp"
+    chat_app_url: str = "http://localhost:8100"
+    # Chat app: the company it serves (needed only when the database holds more than one),
+    # and the username of its owner. Everyone else's roles come from groups (app/roster.py).
+    chat_app_company_id: str = ""
+    chat_app_owner: str = ""
 
     # periskope details
     periskope_api_key: str = ""
     periskope_phone: str = ""          # bot ka WhatsApp number, jaise "919876543210"
     whatsapp_webhook_secret: str = ""
-    platform: str = "whatsapp"         # "telegram" | "whatsapp"
 
 
     ai_provider: str = "gemini"  # gemini | fake

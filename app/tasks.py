@@ -1,4 +1,5 @@
 """Task ledger: assignment, the three approvals, progress and corrections (brief 3.1, 3.6)."""
+import re
 from datetime import timedelta, timezone
 
 from sqlalchemy import select
@@ -469,9 +470,11 @@ def apply_task_list(ctx: Ctx, pending: PendingAction) -> list[Task]:
 # ---- progress on own task ----
 
 def handle_progress(ctx: Ctx, ext: Extraction) -> None:
+    # Work already reported done stays a candidate: "500 blades ho gayi" said twice must find
+    # the blades task again, not the only other open task.
     tasks = list(ctx.session.scalars(select(Task).where(
         Task.company_id == ctx.company.id, Task.assignee_id == ctx.person.id,
-        Task.status.in_(("confirmed", "accepted", "in_progress", "blocked")),
+        Task.status.in_(("confirmed", "accepted", "in_progress", "blocked", "done_pending")),
     ).order_by(Task.created_at)))
     if not tasks:
         if ext.progress == "request":  # nothing of theirs to turn down: just show the supervisor
@@ -548,6 +551,17 @@ def apply_progress(ctx: Ctx, task: Task, progress: str, text: str | None = None,
     before = task.status
     if text is None:
         text = ctx.event.text if ctx.event and ctx.event.kind != "callback" else ""
+    if progress == "done" and before == "done_pending":
+        # Said again: nothing changes, and the supervisor is not asked a second time.
+        _ack_worker(ctx, task, msg.ALREADY_DONE_PENDING.format(
+            title=task.title, names=_names(_completion_confirmers(ctx, task)) or "Supervisor"), card=False)
+        ctx.log("progress", "already_done_pending")
+        return
+    partial = _partial_count(text or "", task) if progress == "done" else None
+    if partial:
+        # "500 me se 200 ho gayi" is progress, not completion: the task stays open.
+        ctx.log("progress", "partial", f"{partial[0]} of {partial[1]}")
+        progress = "started"
     if progress == "request":
         deadline = ctx.parse_deadline(new_deadline_iso)
         # A time they offer is a new deadline; otherwise they are saying they cannot do it.
@@ -579,6 +593,64 @@ def apply_progress(ctx: Ctx, task: Task, progress: str, text: str | None = None,
         _report_update(ctx, task, text)
     task.last_progress_at = ctx.now
     ctx.log("progress", task.status, progress)
+    if partial:
+        header = msg.WORKER_ACK_PARTIAL.format(done=partial[0], total=partial[1])
+    else:
+        header = msg.WORKER_ACK
+    told = _completion_confirmers(ctx, task) if progress == "done" else _update_readers(ctx, task)
+    _ack_worker(ctx, task, header, msg.WORKER_ACK_TOLD.format(names=_names(told)) if told else "")
+
+
+# "500 me se 200", "200/500", "200 out of 500"
+_COUNT_OF = re.compile(r"(\d+)\s*(?:me|mein|men|में)\s*se\s*(\d+)", re.I)
+_OUT_OF = re.compile(r"(\d+)\s*(?:/|out of|of)\s*(\d+)", re.I)
+_COUNT_UNIT = re.compile(r"(\d+)\s+([^\W\d_]+)")
+
+
+def _partial_count(text: str, task: Task) -> tuple[int, int] | None:
+    """(done, total) when a "done" message reports only part of the job, else None. A
+    number counts only next to the task's own words ("200 blades"), so "machine 2 ka kaam
+    ho gaya" is not read as 2 of 500."""
+    if m := _COUNT_OF.search(text):
+        total, done = int(m[1]), int(m[2])
+    elif m := _OUT_OF.search(text):
+        done, total = int(m[1]), int(m[2])
+    else:
+        qty = re.search(r"\d+", task.quantity or task.title or "")
+        if not qty:
+            return None
+        units = {w.lower() for w in re.findall(r"[^\W\d_]{3,}", task.title or "")}
+        counts = [int(n) for n, word in _COUNT_UNIT.findall(text) if word.lower() in units]
+        if not counts:
+            return None
+        done, total = max(counts), int(qty[0])
+    return (done, total) if 0 < done < total else None
+
+
+def _update_readers(ctx: Ctx, task: Task) -> list[Person]:
+    """Who hears a worker's update: the team's supervisors and the assigner."""
+    people = {p.id: p for p in ctx.supervisors_of(task.team_id)}
+    people.setdefault(task.assigner_id, ctx.session.get(Person, task.assigner_id))
+    return [p for p in people.values() if p and p.status == "active" and p.id != task.assignee_id]
+
+
+def _completion_confirmers(ctx: Ctx, task: Task) -> list[Person]:
+    people = {p.id: p for p in ctx.supervisors_of(task.team_id)}
+    people[task.assigner_id] = ctx.session.get(Person, task.assigner_id)
+    return [p for p in people.values() if p and p.status == "active" and p.id != task.assignee_id]
+
+
+def _names(people: list[Person]) -> str:
+    return ", ".join(p.name for p in people)
+
+
+def _ack_worker(ctx: Ctx, task: Task, header: str, after: str = "", card: bool = True) -> None:
+    """The worker's own message gets a reply, so they know it was understood. Only when the
+    worker themself wrote it; a tap or someone else's update needs none."""
+    if ctx.event is None or ctx.event.kind == "callback" or ctx.person is None or ctx.person.id != task.assignee_id:
+        return
+    text = task_card(ctx, task, header, after) if card else header
+    outbox.queue(ctx.session, ctx.company.id, ctx.person, text, f"ack:{task.id}:{ctx.event.id}", category="task")
 
 
 def _report_update(ctx: Ctx, task: Task, text: str) -> None:

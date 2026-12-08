@@ -123,6 +123,8 @@ def answer_question(ctx: Ctx, ext: Extraction) -> None:
     question = without_mention(ctx.event.text or "")
     if _blocked_by_category(ctx, ext.question_category):
         return _deny(ctx, question, ext.question_category, "category above asker's level")
+    if (document := knowledge.replied_document(ctx)) is not None:
+        return _answer_from_document(ctx, question, document)
     if ext.question_type == "task":
         refusal = _team_refusal(ctx, ext)
         if refusal:
@@ -265,6 +267,10 @@ def _answer_tasks(ctx: Ctx, question: str, ext: Extraction | None = None) -> Non
         chosen = [by_id[i] for i in dict.fromkeys(result.value.used_ids) if i in by_id]
         # Only the model's first line is kept: every detail comes from the template.
         line = next((part.strip() for part in result.value.answer.splitlines() if part.strip()), "")
+        if not chosen and not waiting and not any(t.status in OPEN for t in tasks):
+            # Only finished work in the ledger: say plainly that nothing is pending rather
+            # than the model's "poori jaankari nahi hai".
+            return _reply(ctx, msg.NO_OPEN_TASKS)
         return _reply(ctx, _task_list(ctx, chosen, line) if chosen else line or msg.NO_TASKS)
     # The model may have misjudged the question's type.
     _answer_company(ctx, question, None, fallback=msg.NO_TASKS)
@@ -387,6 +393,36 @@ def _answer_company(ctx: Ctx, question: str, category: str | None, fallback: str
     sources = ", ".join(dict.fromkeys(_source(ctx, i) for i in used))
     ctx.log("qa", "answered", result=result, category=category)
     _reply(ctx, format_answer(answer) + msg.SOURCE_LINE.format(sources=sources))
+
+
+def _visible_to_whole_group(ctx: Ctx, document: Document) -> bool:
+    """Everyone here may see it: a company-wide file in the company group, or as for any
+    record in a team group."""
+    label = document.access or {}
+    if knowledge.in_company_group(ctx):
+        return not label.get("team_ids") and not label.get("restricted") and label.get("min_role", "worker") == "worker"
+    return _open_to_group(ctx, [document])
+
+
+def _answer_from_document(ctx: Ctx, question: str, document: Document) -> None:
+    """A question asked as a reply to a file is about that file: answered from it, when the
+    asker may see it. It may not be verified yet; the source line says so. In a group, the
+    answer stays in the group only if everyone there may see the file, else it goes by DM."""
+    if not access.can_see(ctx.person, document.access or {}):
+        return _deny(ctx, question, None, "replied file not visible to asker")
+    if _in_group(ctx) and not _visible_to_whole_group(ctx, document):
+        ctx.private_answer = True
+    _record(ctx, question)
+    text = knowledge.document_text(ctx, document)
+    result = ctx.ai.answer(question, [{"id": document.id, "text": text}] if text else [],
+                           ctx.policy.language_style, ctx.person.name, recent_lines(ctx))
+    if not result.value.sufficient:
+        ctx.log("qa", "insufficient", "replied file", result=result)
+        return _reply(ctx, msg.NO_ANSWER_IN_FILE)
+    status = "" if document.status == "verified" else msg.FILE_UNVERIFIED
+    source = f"{document.title} v{document.version}{status}"
+    ctx.log("qa", "answered", "replied file", result=result)
+    _reply(ctx, format_answer(result.value) + msg.SOURCE_LINE.format(sources=source))
 
 
 def format_answer(answer) -> str:

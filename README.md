@@ -4,6 +4,8 @@ Telegram operations agent for Indian manufacturing SMEs: it reads work groups, t
 assignments into tracked tasks, routes updates privately and answers within each person's
 access level. Built from Developer Brief v2.
 
+- `docs/ARCHITECTURE.md`: how the whole codebase works, module by module
+- `docs/DECISIONS.md`: why it works that way, decision by decision, and known gaps
 - `docs/DEMO_SETUP.md`: how to run it and set up the demo
 - `docs/OPEN_DECISIONS.md`: everything not yet decided
 - `docs/BUILD_SPEC.md`: companion build spec (brief section 6)

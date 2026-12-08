@@ -18,16 +18,41 @@ CONFIG = os.path.join(os.path.dirname(__file__), "..", "config", "demo_company.y
 TOOLROOM, MOLDING, QC, DISPATCH = -1001, -1002, -1003, -1004
 
 
+def num(chat_id):
+    """Telegram's chat ids are numbers; the code keeps them as text (WhatsApp's are not).
+    The fake records numbers, so tests can say `chat < 0` for a group."""
+    text = str(chat_id)
+    return int(text) if text.lstrip("-").isdigit() else chat_id
+
+
 class FakeTelegram:
     def __init__(self):
         self.sent: list[tuple[int, str, list | None]] = []
         self.direct_only_failures: dict[int, TelegramError] = {}
         self.callback_answers: list[str] = []
         self.files: dict[str, bytes] = {}
+        self.actions: list[tuple[str, str]] = []  # chat app typing indicators
+        self.accounts: dict[str, int] = {}  # chat app usernames -> user ids
+        self.members: dict[str, list[dict]] = {}  # chat app groups' people, by chat id
+
+    def get_chat_members(self, chat_id):
+        if str(chat_id) not in self.members:
+            raise TelegramError(400, "Bad Request: chat not found")
+        return self.members[str(chat_id)]
+
+    def send_chat_action(self, chat_id, action="typing"):
+        self.actions.append((num(chat_id), action))
+
+    def resolve_username(self, username):
+        if username.lower() not in self.accounts:
+            raise TelegramError(400, "Bad Request: user not found")
+        return {"id": self.accounts[username.lower()], "is_bot": False, "username": username.lower()}
 
     def send_message(self, chat_id, text, buttons=None):
-        if chat_id in self.direct_only_failures:
-            raise self.direct_only_failures[chat_id]
+        chat_id = num(chat_id)
+        failure = self.direct_only_failures.get(chat_id) or self.direct_only_failures.get(str(chat_id))
+        if failure:
+            raise failure
         self.sent.append((chat_id, text, buttons))
 
     def answer_callback(self, callback_id, text=""):
@@ -43,6 +68,12 @@ class World:
         self.ai = ai or FakeAI()
         self.tg = FakeTelegram()
         self.company = load_company(session, CONFIG, self.ai)
+        # The replay cases are written for the brief's one-tap confirmation; the demo config
+        # has since moved assignments and term changes to auto. Tests that want auto set it.
+        policy = dict(self.company.policy)
+        policy["confirmation"] = {**policy["confirmation"], "assignment": "one_tap", "term_change": "one_tap"}
+        self.company.policy = policy
+        session.commit()
         self.next_update = 1000
         self.next_message = 1
         self.user_ids: dict[str, int] = {}
@@ -106,6 +137,7 @@ class World:
                  "document": {"document": {"file_id": file_id, "file_size": len(content),
                                            "file_name": extra.pop("file_name", "drawing.pdf"),
                                            "mime_type": extra.pop("mime_type", "application/pdf")}}}[kind]
+        chat_id = num(chat_id)
         chat_type = "private" if chat_id > 0 else "supergroup"
         update = self._update({"message": self._message(name, chat_id, chat_type, **field, **extra)})
         self.deliver(update, times)
@@ -120,7 +152,7 @@ class World:
 
     def tap_button(self, name, label: str = "Confirm") -> None:
         """Press the newest button with this label in the person's DMs."""
-        chat = self.person(name).chat_id
+        chat = num(self.person(name).chat_id)
         for chat_id, _, buttons in reversed(self.tg.sent):
             if chat_id == chat and buttons:
                 for row in buttons:
@@ -156,7 +188,7 @@ class World:
 
     # outputs
     def messages_to(self, name) -> list[str]:
-        chat = self.person(name).chat_id
+        chat = num(self.person(name).chat_id)
         return [text for chat_id, text, _ in self.tg.sent if chat_id == chat]
 
     def tasks(self) -> list[Task]:
@@ -172,7 +204,7 @@ class World:
         )]
 
     def event_for(self, update: dict) -> Event:
-        return self.s.scalar(select(Event).where(Event.update_id == update["update_id"]))
+        return self.s.scalar(select(Event).where(Event.update_id == str(update["update_id"])))
 
     def logs(self, step: str) -> list[DecisionLog]:
         return list(self.s.scalars(select(DecisionLog).where(DecisionLog.step == step)))

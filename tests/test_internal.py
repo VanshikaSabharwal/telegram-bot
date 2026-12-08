@@ -32,10 +32,12 @@ def test_stuck_worker_escalates_without_a_nudge(world):
     world.script("atak gaya", intent="progress", progress="stuck")
     world.dm("Ramesh", "atak gaya")
     assert len(world.messages_to("Vikram")) == 1
-    assert world.messages_to("Ramesh") == []
+    # Ramesh only hears that his update was understood; no nudge, now or later.
+    acks = world.messages_to("Ramesh")
+    assert len(acks) == 1 and acks[0].startswith(msg.WORKER_ACK)
     world.advance(100000)
     world.tick()
-    assert world.messages_to("Ramesh") == []
+    assert world.messages_to("Ramesh") == acks
 
 
 def test_unauthorized_question_never_reaches_model(world):
@@ -306,7 +308,7 @@ def test_webhook_saves_once_and_needs_the_secret(world):
     assert client.post("/webhook/telegram", json=update, headers=headers).status_code == 200
     assert client.post("/webhook/telegram", json=update, headers=headers).status_code == 200
     world.s.expire_all()
-    assert world.s.scalar(select(func.count()).select_from(Event).where(Event.update_id == 77)) == 1
+    assert world.s.scalar(select(func.count()).select_from(Event).where(Event.update_id == "77")) == 1
 
 
 def test_admin_page_requires_key_and_renders(world):

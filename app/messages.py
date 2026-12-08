@@ -70,6 +70,11 @@ PROGRESS_UPDATE = "{assignee} ka update"
 WORKER_SAID = "Unhone kaha: \"{text}\""
 BLOCKED = "{assignee} is kaam par atak gaye hain"
 BLOCKED_WHY = "Wajah: {detail}"
+# The worker hears that their update was understood, and who was told.
+WORKER_ACK = "Update mil gaya"
+WORKER_ACK_TOLD = "{names} ko bata diya hai."
+WORKER_ACK_PARTIAL = "Update mil gaya ({done} of {total}). Poora hone par bata dijiye."
+ALREADY_DONE_PENDING = ("'{title}' pehle hi 'ho gaya' bataya ja chuka hai. {names} ke confirm ka intezaar hai.")
 
 INFO_NOTICE ="Khabar: {text}"
 INFO_CORRECTION = "Sudhar: {new}\nYeh pehle wali khabar ki jagah hai: {old}"
@@ -102,6 +107,7 @@ NO_KNOWLEDGE_FOR_ROLE = ("Aap {role} hain, aur aapki team ki jaankari mein is ba
 ASK_IN_OWN_GROUP = ("Yeh jaankari {teams} ki hai, isliye is group mein share nahi karunga. Aap {teams} group "
                     "mein ya mujhse personal chat mein poochhiye.")
 NO_TASKS = "Abhi koi kaam nahi chal raha hai."
+NO_OPEN_TASKS = "Abhi koi kaam pending nahi hai. Saare kaam poore ho chuke hain."
 TASK_LIST = "{summary}\n\n{groups}\n\nKisi kaam mein update ya badlaav chahiye to bas bata dijiye."
 TASK_LIST_TITLE = "Kaam ki list ({count})"
 TASK_LIST_PERSON = "{assignee} ({count}):\n{cards}"
@@ -115,9 +121,30 @@ STATUS_LABELS = {
 }
 STATUS_WAITING = "Abhi kaam nahi bana, {approver} ke Confirm ka intezaar"
 SOURCE_LINE = "\n\nSource: {sources}"
+FILE_UNVERIFIED = " (abhi verify nahi hua)"
+NO_ANSWER_IN_FILE = "Is file mein iska jawab nahi mila."
 MEDIA_TOO_BIG = "Yeh file bahut badi hai. Chhoti file bhejein."
 MEDIA_UNREADABLE = "Yeh samajh nahi aaya. Thoda saaf ya paas se dobara bhejein."
 UPLOAD_NOT_ALLOWED = "Aapka dastavez supervisor ko dikhaya jayega."
+# A worker's file goes to their supervisor, with the file, for approval.
+DOC_APPROVAL_ASK = ("Approval chahiye: {worker} ne file bheji\n\nFile: {filename}\n{said}"
+                    "Approve karne par file save hogi{share}.")
+DOC_APPROVAL_SAID = "{worker} ne kaha: \"{text}\"\n"
+DOC_APPROVAL_SHARE = " aur unka kaha hua kaam (jaise group mein bhejna) kiya jayega"
+DOC_APPROVAL_FILE = "{worker} ki file: {filename}"
+DOC_APPROVAL_SENT = "Aapki file {supervisor} ko approval ke liye bhej di gayi hai. Approve hone par aage bheji jayegi."
+DOC_APPROVAL_MORE = "{worker} ne file '{filename}' ke baare mein kaha: \"{text}\""
+DOC_APPROVAL_MORE_SENT = "Theek hai, yeh bhi {supervisor} ko bata diya. Approve hone par yahi kiya jayega."
+DOC_APPROVED_WORKER = "{supervisor} ne aapki file '{filename}' approve kar di."
+DOC_REJECTED_WORKER = "{supervisor} ne aapki file '{filename}' approve nahi ki."
+DOC_APPROVAL_UNREADABLE = "File '{filename}' padhi nahi ja saki, isliye save nahi hui."
+# A file from the company group, to go to a team's group: that team's supervisor approves.
+DOC_SHARE_APPROVAL_ASK = ("Approval chahiye: {worker} file '{title}' {team} group mein bhejna chahte hain\n\n{said}"
+                          "Approve karne par file {team} group mein bheji jayegi.")
+DOC_SHARE_APPROVAL_SENT = "{team} group mein bhejne ke liye {supervisor} ka approval maanga hai. Approve hone par bheji jayegi."
+DOC_SHARE_APPROVED_WORKER = "{supervisor} ne approve kar diya: '{title}' {team} group mein bhej di gayi."
+DOC_SHARE_REJECTED_WORKER = "{supervisor} ne '{title}' {team} group mein bhejna approve nahi kiya."
+DOC_SHARE_NO_APPROVER = "{team} group mein bhejne ke liye koi supervisor nahi mila, isliye nahi bheji."
 
 DOC_DUPLICATE = "'{title}' (version {version}) pehle se save hai."
 DOC_STORED = ("Document save ho gaya\n\nNaam: {title}\nVersion: {version}\nStatus: Unconfirmed\n"

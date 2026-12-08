@@ -302,7 +302,7 @@ def test_ING005_concurrent_duplicate_delivery(world):
 
     with concurrent.futures.ThreadPoolExecutor(10) as pool:
         list(pool.map(save, range(10)))
-    assert world.s.scalar(select(func.count()).select_from(Event).where(Event.update_id == 321)) == 1
+    assert world.s.scalar(select(func.count()).select_from(Event).where(Event.update_id == "321")) == 1
 
 
 def test_QA01_save_update_reports_new_or_duplicate(world):
@@ -379,7 +379,7 @@ def test_ENR007_simultaneous_redemption(world):
 
     def redeem(user):
         with SessionLocal() as session:
-            person = enrollment.redeem(session, token, user, user)
+            person = enrollment.redeem(session, token, str(user), str(user))  # ids are text
             session.commit()
             return person is not None
 
@@ -1039,7 +1039,8 @@ def test_KNW007_worker_document_not_in_knowledge(world):
     world.enroll_all()
     upload(world, b"w", _doc(), who="Ramesh")
     assert world.s.scalars(select(Document)).all() == []
-    assert world.s.scalars(select(ReviewItem).where(ReviewItem.kind == "worker_upload")).all()
+    # Not filed: it waits for the supervisor's approval (app/doc_approval.py).
+    assert world.s.scalars(select(PendingAction).where(PendingAction.kind == "doc_approval")).all()
 
 
 def test_KNW014_repeat_from_a_hidden_team_stays_separate(world):

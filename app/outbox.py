@@ -65,6 +65,12 @@ def queue_group_document(session: Session, company_id: str, chat_id: str, file_i
     _insert(session, company_id, None, chat_id, caption, dedupe_key, [{"document": file_id}], DOCUMENT)
 
 
+def queue_document(session: Session, company_id: str, person: Person, file_id: str, caption: str,
+                   dedupe_key: str) -> None:
+    """A file in someone's DM (a worker's file for their supervisor to approve)."""
+    _insert(session, company_id, person.id, person.chat_id, caption, dedupe_key, [{"document": file_id}], DOCUMENT)
+
+
 def _fail(session: Session, row: Outbox, error: str) -> None:
     row.state = "failed"
     row.error = error

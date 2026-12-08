@@ -9,6 +9,10 @@ os.environ["DEMO_CLOCK"] = "true"
 os.environ["TELEGRAM_BOT_USERNAME"] = "demo_bot"
 os.environ["ADMIN_API_KEY"] = "test-key"
 os.environ["TELEGRAM_WEBHOOK_SECRET"] = "hook-secret"
+# The replay tests speak Telegram (start links, ids); a local .env must not change that.
+os.environ["PLATFORM"] = "telegram"
+os.environ["CHAT_APP_COMPANY_ID"] = ""
+os.environ["CHAT_APP_OWNER"] = ""
 
 import pytest
 from sqlalchemy import text

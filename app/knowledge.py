@@ -12,7 +12,10 @@ from app import access, messages as msg, outbox
 from app.ai.base import Extraction
 from app.config import get_settings
 from app.context import Ctx
-from app.models import (Discrepancy, Document, Group, KnowledgeItem, PendingAction, Person, ReviewItem,
+from app.messenger import is_chat_app
+from sqlalchemy import or_
+
+from app.models import (Discrepancy, Document, Event, Group, KnowledgeItem, PendingAction, Person, ReviewItem,
                         Task, Team)
 from app.tasks import OPEN, ask_in_place, group_team, history
 
@@ -166,44 +169,92 @@ def _document_text(ctx: Ctx, document: Document) -> str:
     return "\n".join(i.text for i in items)[:DOC_TEXT_LIMIT]
 
 
+def document_text(ctx: Ctx, document: Document) -> str:
+    return _document_text(ctx, document)
+
+
+def replied_document(ctx: Ctx) -> Document | None:
+    """The filed document a message replies to ("is file mein kya important hai?" sent as a
+    reply to the file), or None."""
+    reply = ((ctx.event.raw.get("message") or {}).get("reply_to_message") or {}) if ctx.event else {}
+    file_id = (reply.get("document") or {}).get("file_id")
+    if not file_id:
+        return None
+    source = ctx.session.scalar(select(Event).where(
+        Event.company_id == ctx.company.id, Event.file_id == str(file_id),
+    ).order_by(Event.received_at.desc()).limit(1))
+    if source is None:
+        return None
+    conditions = [Document.source_event_id == source.id]
+    if source.file_ref:
+        conditions.append(Document.file_ref == source.file_ref)
+    return ctx.session.scalar(select(Document).where(Document.company_id == ctx.company.id, or_(*conditions))
+                              .order_by(Document.created_at.desc()).limit(1))
+
+
+def in_company_group(ctx: Ctx) -> bool:
+    """Chat app: the message is in the company's own group (mapped, with no team). There
+    are no roles there: everyone is equal, and everything posted is for the whole company."""
+    event = ctx.event
+    if not is_chat_app() or event is None or event.chat_type not in ("group", "supergroup"):
+        return False
+    group = ctx.session.scalar(select(Group).where(Group.chat_id == event.chat_id))
+    return group is not None and group.company_id == ctx.company.id and not group.team_ids
+
+
 def _shareable_teams(ctx: Ctx, person: Person) -> list[Team]:
     """Where this person may post a document: the owner anywhere, a supervisor their teams."""
     allowed = None if person.is_owner else access.supervised_team_ids(person)
     return [t for t in ctx.teams() if allowed is None or t.id in allowed]
 
 
-def handle_caption(ctx: Ctx, document: Document, caption: str, file_id: str | None) -> None:
+def handle_caption(ctx: Ctx, document: Document, caption: str, file_id: str | None,
+                   company_wide: bool = False) -> bool:
     """What the caption asks done with the file: "toolroom group mein bata do", "group pe is
     pdf ki important dates daal do". No team named: the one team they supervise, or the
-    group it was sent in; with a choice, ask which group and what to say."""
+    group it was sent in; with a choice, ask which group and what to say. Returns False
+    when the words ask nothing of the file, so they can be handled as a normal message.
+    company_wide: sent in the company's own group, where it is already everyone's: with no
+    team named it is posted in the company group itself, with no approval. A team's group is
+    that team's: unless the sender may post there, its supervisor approves first."""
     if not caption:
-        return
+        return False
     result = ctx.ai.document_notice(caption, _document_text(ctx, document), [t.name for t in ctx.teams()],
                                     ctx.today_iso)
     notice = result.value
     ctx.log("document_notice", "post" if notice.post else "keep", result=result)
     if not notice.post:
-        return
+        return False
     allowed = _shareable_teams(ctx, ctx.person)
     named = [t for name in notice.team_names for t in teams_named(ctx, name)] or teams_named(ctx, caption)
-    if named:
+    if named and company_wide:
+        from app import doc_approval  # it uses this module
+        for team in dict.fromkeys(t for t in named if t not in allowed):
+            doc_approval.request_share(ctx, document, team, file_id, caption, notice)
+        teams = [t for t in dict.fromkeys(named) if t in allowed]
+    elif named:
         refused = [t for t in named if t not in allowed]
         just_stored = ctx.event is not None and document.source_event_id == ctx.event.id
         if refused and not just_stored:  # a new file's "saved" message already said so
             outbox.queue(ctx.session, ctx.company.id, ctx.person, msg.DOC_SHARE_REFUSED.format(
                 reasons="".join(_refusal(ctx.person, t) for t in refused)), f"doc-refused:{ctx.event.id}")
         teams = [t for t in named if t in allowed]
+    elif company_wide:  # "sabke pass bhej do": the company group is everyone
+        share_document(ctx, document, [], file_id, caption, notice, extra_chat_ids=[ctx.event.chat_id])
+        return True
     elif (here := group_team(ctx)) and any(t.id == here for t in allowed):
         teams = [t for t in allowed if t.id == here]
     elif len(allowed) == 1:
         teams = allowed
     elif not allowed:
         outbox.queue(ctx.session, ctx.company.id, ctx.person, msg.DOC_SHARE_NO_TEAM, f"doc-noteam:{ctx.event.id}")
-        return
+        return True
     else:
-        return _ask_which_group(ctx, document, caption, file_id, allowed)
+        _ask_which_group(ctx, document, caption, file_id, allowed)
+        return True
     if teams:
         share_document(ctx, document, [t.id for t in teams], file_id, caption, notice)
+    return True
 
 
 def _ask_which_group(ctx: Ctx, document: Document, caption: str, file_id: str | None, options: list[Team]) -> None:
@@ -242,10 +293,13 @@ def continue_doc_share(ctx: Ctx, pending: PendingAction, text: str) -> bool:
 
 
 def share_document(ctx: Ctx, document: Document, team_ids: list[str], file_id: str | None,
-                   caption: str, notice=None) -> None:
+                   caption: str, notice=None, extra_chat_ids: list[str] = (),
+                   sender: Person | None = None) -> None:
     """Posts to each team's group: a notice drawn from the document when one was asked for
     (heading, points, source), and the file itself unless only its content was wanted. A
-    file saved earlier is opened to the team too, so later questions there can use it."""
+    file saved earlier is opened to the team too, so later questions there can use it.
+    sender: who the posts name, when not ctx.person (a worker's file a supervisor approved)."""
+    sender_name = (sender or ctx.person).name
     label = dict(document.access or {})
     teams = set(label.get("team_ids") or [])
     if teams and not set(team_ids) <= teams:  # empty means company-wide already
@@ -254,7 +308,7 @@ def share_document(ctx: Ctx, document: Document, team_ids: list[str], file_id: s
         for item in ctx.session.scalars(select(KnowledgeItem).where(KnowledgeItem.document_id == document.id)):
             item.access = {**(item.access or {}), "team_ids": label["team_ids"]}
     status = msg.DOC_STATUS_VERIFIED if document.status == "verified" else msg.DOC_STATUS_UNVERIFIED
-    card = msg.DOC_SHARED_CARD.format(title=document.title, version=document.version, sender=ctx.person.name,
+    card = msg.DOC_SHARED_CARD.format(title=document.title, version=document.version, sender=sender_name,
                                       status=status)
     points = [re.sub(r"^\s*(?:[-•*]|\d+[.)])\s+", "", p).strip() for p in (notice.points if notice else [])]
     points = [p for p in points if p]
@@ -262,15 +316,15 @@ def share_document(ctx: Ctx, document: Document, team_ids: list[str], file_id: s
     if points:
         text = msg.DOC_NOTICE.format(heading=(notice.heading or document.title).strip(),
                                      points="\n".join(msg.ANSWER_POINT.format(point=p) for p in points),
-                                     sender=ctx.person.name, title=document.title, version=document.version,
+                                     sender=sender_name, title=document.title, version=document.version,
                                      status=status)
     elif caption:
-        card += "\n\n" + msg.DOC_SHARED_SAID.format(sender=ctx.person.name, text=caption)
+        card += "\n\n" + msg.DOC_SHARED_SAID.format(sender=sender_name, text=caption)
     attach = file_id and (not points or notice.attach_file)
     posted = []
     event_id = ctx.event.id if ctx.event else ""
     for group in ctx.session.scalars(select(Group).where(Group.company_id == ctx.company.id)):
-        if not set(group.team_ids or []) & set(team_ids):
+        if not set(group.team_ids or []) & set(team_ids) and group.chat_id not in extra_chat_ids:
             continue
         key = f"doc-share:{document.id}:{group.chat_id}:{event_id}"
         if text:

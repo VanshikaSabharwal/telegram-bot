@@ -44,6 +44,8 @@ Intents:
   full corrected news).
 - progress: an update on existing work, such as "shuru kar diya", "ho gaya", "atak gaya" or "part
   aa gaya": accepted, started, stuck, done, or note for any other update such as a part arriving.
+  done only when the whole job is finished; part of a quantity done ("500 me se 200 ho gaye",
+  "200 blades ho gaye" of 500) is started.
   request when the person given the task says they cannot or will not do it, or can only do it
   at another time ("main nahi kar paunga", "mai nhi kr paungi", "mujhse nahi hoga", "aaj nahi ho payega, kal tak dunga", "Friday tak hi
   ho payega"); new_deadline_iso is the time they offer, if any. Stuck is for a problem met while

@@ -5,7 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app import clock
+from app import clock, roster
+from app.messenger import is_chat_app
 from app.models import Company, Event, Group, Person, new_id
 
 
@@ -48,13 +49,20 @@ def parse(update: dict) -> dict:
             "message_id": message.get("message_id"),
             "from_user_id": query["from"]["id"], "is_forward": False,
         }
-    member = update.get("my_chat_member") or {}
+    member = update.get("my_chat_member") or update.get("chat_member") or {}
     chat = member.get("chat") or {}
     return {
         "kind": "service", "text": None, "file_id": None, "chat_id": chat.get("id"),
         "chat_type": chat.get("type"), "message_id": None,
         "from_user_id": (member.get("from") or {}).get("id"), "is_forward": False,
     }
+
+
+def _sender(update: dict) -> dict | None:
+    for key in ("message", "edited_message", "callback_query"):
+        if key in update:
+            return update[key].get("from")
+    return None
 
 
 def _text_id(value) -> str | None:
@@ -87,6 +95,13 @@ def save_update(session: Session, update: dict) -> bool:
             company_id = group.company_id
             if person and group.company_id != person.company_id:
                 person = None  # never link a person across tenants
+    if person is None and fields["kind"] not in ("service",) and is_chat_app():
+        # Our chat app: everyone in it is a company member (signup needs the company code).
+        sender = _sender(update) or {}
+        company = session.get(Company, company_id) if company_id else (
+            None if is_group or sender.get("company_id") else roster.company_for_app(session))
+        person = roster.enroll(session, company, sender)
+        company_id = person.company_id if person else company_id
 
     # Recording starts only after the owner's written agreement (A5).
     company = session.get(Company, company_id) if company_id else None

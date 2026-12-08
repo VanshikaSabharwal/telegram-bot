@@ -36,7 +36,9 @@ def test_the_sender_is_not_told_about_their_own_update(world):
     world.tg.sent.clear()
     world.script("blades aane mein 5 din hai", intent="progress", progress="note")
     world.dm("Vikram", "blades aane mein 5 din hai")
-    assert world.messages_to("Vikram") == []
+    # Not the "Vikram ka update" notice meant for others; only the acknowledgement.
+    sent = world.messages_to("Vikram")
+    assert len(sent) == 1 and sent[0].startswith(msg.WORKER_ACK)
 
 
 def test_policy_off_keeps_updates_quiet(world):

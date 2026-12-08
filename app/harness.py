@@ -14,7 +14,7 @@ from datetime import timedelta
 from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
-from app import access, clock, enrollment, info, knowledge, messages as msg, outbox, qa, tasks
+from app import access, clock, doc_approval, enrollment, info, knowledge, messages as msg, outbox, qa, roster, tasks
 from app.ai.base import AIProvider, ClassifyInput, Extraction, TaskDraft
 from app.config import get_settings
 from app.context import Ctx
@@ -39,9 +39,23 @@ def process_pending(session: Session, ai: AIProvider, telegram, limit: int = 20)
         event = _claim(session)
         if event is None:
             break
+        _show_typing(telegram, event)
         _process_one(session, ai, telegram, event)
         done += 1
     return done
+
+
+TYPING_KINDS = ("text", "voice", "photo", "video", "document")
+
+
+def _show_typing(telegram, event: Event) -> None:
+    """"Bot is typing..." while the model works, where the platform has it (the chat app).
+    Only when a reply is likely: a DM, or a group message aimed at the bot. Nothing here
+    changes what happens to the event."""
+    if not hasattr(telegram, "send_chat_action") or event.kind not in TYPING_KINDS or not event.chat_id:
+        return
+    if event.chat_type == "private" or qa.addressed_to_bot(event):
+        _safe(telegram.send_chat_action, event.chat_id, "typing")
 
 
 def _claim(session: Session) -> Event | None:
@@ -111,6 +125,9 @@ def handle_event(session: Session, ai: AIProvider, telegram, event: Event) -> No
     if event.kind == "callback":
         return _handle_callback(session, ai, telegram, event)
     if event.kind == "service":
+        if event.company_id and event.chat_type in ("group", "supergroup"):
+            # Chat app: someone joined, left or became a group admin, so roles may change.
+            roster.sync_roles(session, session.get(Company, event.company_id), telegram)
         return
 
     is_dm = event.chat_type == "private"
@@ -182,15 +199,26 @@ def handle_event(session: Session, ai: AIProvider, telegram, event: Event) -> No
     if drafts:
         tasks.handle_list(ctx, drafts)
         return
+    if event.kind == "text" and _instruction_for_recent_file(ctx, text):
+        return
     if alerted and ext.intent == "cross_team_info":
         # "aag lagi, sabko batao": the safety alert already told them. No second ask.
         ctx.log("route", "safety_already_told", "cross-team info skipped")
+        return
+    if alerted and (ext.intent == "knowledge_fact"
+                    or (ext.intent == "progress" and ext.progress in (None, "note"))):
+        # "machine se dhuan nikal raha hai": the alert already reached the supervisor and
+        # owner. Filing it again as a task note or a company fact only repeats it. A hazard
+        # that also stops the work ("dhuan, kaam ruk gaya") is "stuck" and still escalates.
+        ctx.log("route", "safety_already_told", f"{ext.intent} skipped")
         return
     _route(ctx, ext, is_dm)
 
 
 def _route(ctx: Ctx, ext: Extraction, is_dm: bool) -> None:
-    if tasks.has_no_role(ctx) and ext.intent != "chatter":
+    # No roles in the company's own group: there everyone may ask and share (what they see
+    # is still only what is open to the whole company).
+    if tasks.has_no_role(ctx) and ext.intent != "chatter" and not knowledge.in_company_group(ctx):
         # Enrolled but in no team: nothing they ask can be scoped, so say what to fix.
         # Safety was already handled before this point.
         tasks.ask_in_place(ctx, msg.NO_ROLE, f"no-role:{ctx.event.id}")
@@ -422,22 +450,57 @@ def _read_media(ctx: Ctx, telegram, event: Event) -> tuple[list[TaskDraft], bool
     if event.is_forward:
         ctx.log("route", "data_only", "forwarded document")
         return [], True
-    if not access.can_upload(ctx.person):
-        tasks.observe(ctx, f"Document: {filename}", kind="worker_upload")
-        outbox.queue(ctx.session, ctx.company.id, ctx.person, msg.UPLOAD_NOT_ALLOWED, f"media:{event.id}")
+    # The company's own group (chat app) has no roles: a file posted there is already in front
+    # of everyone, so it is filed for the whole company and needs nobody's approval.
+    company_wide = knowledge.in_company_group(ctx)
+    if not access.can_upload(ctx.person) and not company_wide:
+        # A worker's file in a team group or DM: their supervisor gets it to approve (owner,
+        # admins, supervisors need no approval).
+        doc_approval.request(ctx, filename, mime, (meta.get("caption") or "").strip())
         return [], True
-    team = tasks.group_team(ctx) or next(iter(sorted(access.supervised_team_ids(ctx.person))), None)
-    # "Toolroom aur molding mein share karo": each named team the uploader may share into.
-    named = knowledge.teams_named(ctx, meta.get("caption"))
-    shared, refused = knowledge.share_teams(ctx, ctx.person, named, team)
+    if company_wide:
+        shared, refused = [], []
+    else:
+        team = tasks.group_team(ctx) or next(iter(sorted(access.supervised_team_ids(ctx.person))), None)
+        # "Toolroom aur molding mein share karo": each named team the uploader may share into.
+        named = knowledge.teams_named(ctx, meta.get("caption"))
+        shared, refused = knowledge.share_teams(ctx, ctx.person, named, team)
     document = knowledge.intake_document(ctx, content, mime, filename, ctx.person, shared[0] if shared else None,
                                          access.label(shared), refused)
     if document is None:
         return fallback(msg.MEDIA_UNREADABLE, "unreadable")
     # Whether new or saved before, the caption may ask for it to go to a group, or for a
     # notice drawn from it ("important dates daal do").
-    knowledge.handle_caption(ctx, document, (meta.get("caption") or "").strip(), event.file_id)
+    knowledge.handle_caption(ctx, document, (meta.get("caption") or "").strip(), event.file_id,
+                             company_wide=company_wide)
     return [], True
+
+
+def _instruction_for_recent_file(ctx: Ctx, text: str) -> bool:
+    """A file sent with no caption, and the instruction just after it as its own message
+    ("iski important details toolroom mai bhej do, file ke saath"), read together as one,
+    within the same window the bot reads back for context. Only when the file was this
+    person's last message here, and only if the words ask something of the file;
+    otherwise the message is handled as usual."""
+    event = ctx.event
+    previous = ctx.session.scalar(select(Event).where(
+        Event.chat_id == event.chat_id, Event.person_id == ctx.person.id, Event.id != event.id,
+        Event.kind != "callback", Event.received_at <= event.received_at,
+        Event.received_at >= event.received_at - qa.HISTORY_WINDOW,
+    ).order_by(Event.received_at.desc()).limit(1))
+    if previous is None or previous.kind != "document" or (previous.text or "").strip():
+        return False  # not a file, or a file that came with its own instruction
+    document = ctx.session.scalar(select(Document).where(
+        Document.company_id == ctx.company.id,
+        or_(Document.source_event_id == previous.id, Document.file_ref == previous.file_ref),
+    ).order_by(Document.created_at.desc()).limit(1))
+    if document is None:  # not filed: a worker's file may be waiting for approval
+        return doc_approval.add_instruction(ctx, previous.id, text, qa.HISTORY_WINDOW)
+    handled = knowledge.handle_caption(ctx, document, text, previous.file_id,
+                                       company_wide=knowledge.in_company_group(ctx))
+    if handled:
+        ctx.log("route", "file_instruction", "instruction for the file sent just before")
+    return handled
 
 
 # ---- clarifying replies ----
@@ -514,11 +577,17 @@ def _tap_pending(ctx: Ctx, pending_id: str, action: str) -> str:
     if action != "yes":
         if pending.kind == "worker_request":  # the worker must hear the answer
             tasks.decline_worker_request(ctx, pending)
+        elif pending.kind == "doc_approval":
+            doc_approval.decline(ctx, pending)
+        elif pending.kind == "doc_share_approval":
+            doc_approval.decline_share(ctx, pending)
         else:
             pending.state = "rejected"
         return msg.OK_TAP
     apply = {
         "worker_request": tasks.apply_worker_request,
+        "doc_approval": doc_approval.apply,
+        "doc_share_approval": doc_approval.apply_share,
         "task_candidate": tasks.apply_task_candidate, "task_list": tasks.apply_task_list,
         "term_change": tasks.apply_term_change, "cross_team": info.apply_cross_team,
         "info_correction": info.apply_info_correction,

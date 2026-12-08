@@ -2,19 +2,25 @@
 All of it sits behind HTTP Basic with ADMIN_API_KEY as the password."""
 import html
 import json
+import logging
 import secrets
-from datetime import datetime
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+import yaml
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import HTMLResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app import access, clock, enrollment, knowledge, scheduler
+from app import access, clock, enrollment, knowledge, messenger, roster, scheduler
 from app.ai import get_ai
 from app.config import get_settings
 from app.context import Ctx
@@ -24,8 +30,10 @@ from app.models import (
     Outbox, Person, PendingAction, RetrievalLog, ReviewItem, Task, TaskHistory, Team,
 )
 from app.policy import Policy
+from app.telegram import TelegramError
 
 security = HTTPBasic()
+log = logging.getLogger("admin")
 
 
 def require_admin(credentials: HTTPBasicCredentials = Depends(security)) -> None:
@@ -67,6 +75,17 @@ def _person(session: Session, company_id: str, person_id: str) -> Person:
 class GroupMap(BaseModel):
     chat_id: str | int  # Telegram number or WhatsApp "...@g.us"; stored as text
     team_names: list[str]
+    title: str = ""  # chat app: for a group the bot has not seen yet
+
+
+class CompanyIn(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    timezone: str = "Asia/Kolkata"
+    consent: bool = False  # the owner agreed to message recording (A5)
+
+
+class TeamIn(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
 
 
 TeamRole = Literal["worker", "supervisor"]
@@ -77,6 +96,10 @@ class PersonIn(BaseModel):
     is_owner: bool = False
     is_admin: bool = False
     roles: dict[str, TeamRole] = Field(default_factory=dict)  # team name -> role
+
+
+class ChatAccount(BaseModel):
+    username: str = Field(min_length=1, max_length=64)
 
 
 class SafetyKeywords(BaseModel):
@@ -95,6 +118,7 @@ def _person_json(person: Person, teams: dict[str, str]) -> dict:
         "id": person.id, "name": person.name, "status": person.status,
         "is_owner": person.is_owner, "is_admin": person.is_admin,
         "telegram_linked": person.telegram_user_id is not None,
+        "chat_user_id": person.telegram_user_id,  # the chat app account, for its dashboard
         "roles": {teams[m.team_id]: m.role for m in person.memberships},
     }
 
@@ -233,6 +257,35 @@ def create_link(company_id: str, person_id: str, session: Session = Depends(get_
     return {"link": link}
 
 
+@router.post("/{company_id}/people/{person_id}/chat-account")
+def link_chat_account(company_id: str, person_id: str, body: ChatAccount,
+                      session: Session = Depends(get_session)):
+    """Chat app only: link the person to their account by username. They are active at once
+    and get the welcome message from the assistant, with no start link to tap."""
+    person = _person(session, company_id, person_id)
+    if person.status == "inactive":
+        raise HTTPException(409, f"{person.name} is deactivated: reactivate them first")
+    client = messenger.get_client()
+    if not hasattr(client, "resolve_username"):
+        raise HTTPException(409, "linking by username is only for the chat app; use a start link")
+    username = body.username.strip().lstrip("@")
+    try:
+        user = client.resolve_username(username)
+    except TelegramError as error:
+        if error.status == 400:
+            raise HTTPException(404, f"no chat app account is called @{username}")
+        raise HTTPException(502, f"the chat app refused: {error}")
+    except Exception:
+        raise HTTPException(502, "the chat app could not be reached")
+    try:
+        enrollment.link_account(session, person, str(user["id"]))
+    except ValueError as error:
+        raise HTTPException(409, f"@{username}: {error}")
+    session.commit()
+    names = {v: k for k, v in _team_ids(session, company_id).items()}
+    return _person_json(person, names)
+
+
 @router.post("/{company_id}/people/{person_id}/approve")
 def approve(company_id: str, person_id: str, session: Session = Depends(get_session)):
     person = _person(session, company_id, person_id)
@@ -300,9 +353,54 @@ def reactivate(company_id: str, person_id: str, session: Session = Depends(get_s
     return {"status": person.status}
 
 
+STARTER_CONFIG = Path(__file__).resolve().parent.parent / "config" / "demo_company.yaml"
+STARTER_KEYS = ("safety", "authority", "restricted_question_categories", "noise_phrases", "group_replies",
+                "confirmation")
+
+
+def starter_policy() -> dict:
+    """A new company's policy: the demo company's safety, authority and group settings (with
+    none, a fire would alert nobody: decision 9 has no built-in list), and the default timers,
+    not the demo's one-minute ones. Every value can be changed later."""
+    with open(STARTER_CONFIG) as handle:
+        demo = (yaml.safe_load(handle) or {}).get("policy") or {}
+    return Policy.model_validate({k: demo[k] for k in STARTER_KEYS if k in demo}).model_dump()
+
+
+@router.post("/companies")
+def create_company(body: CompanyIn, session: Session = Depends(get_session)):
+    """A company made from the chat app's dashboard, when its admin signs up."""
+    try:
+        ZoneInfo(body.timezone)
+    except (ZoneInfoNotFoundError, ValueError):
+        raise HTTPException(422, f"unknown timezone {body.timezone}")
+    company = Company(name=" ".join(body.name.split()), timezone=body.timezone, policy=starter_policy(),
+                      consent_at=datetime.now(timezone.utc) if body.consent else None)
+    session.add(company)
+    session.commit()
+    return {"id": company.id, "name": company.name}
+
+
+@router.post("/{company_id}/teams")
+def create_team(company_id: str, body: TeamIn, session: Session = Depends(get_session)):
+    """A team, or the one already called that (any case)."""
+    _company(session, company_id)
+    name = " ".join(body.name.split())
+    team = session.scalar(select(Team).where(Team.company_id == company_id, func.lower(Team.name) == name.lower()))
+    if team is None:
+        team = Team(company_id=company_id, name=name)
+        session.add(team)
+        session.commit()
+    return {"id": team.id, "name": team.name}
+
+
 @router.post("/{company_id}/groups")
 def map_group(company_id: str, body: GroupMap, session: Session = Depends(get_session)):
     group = session.scalar(select(Group).where(Group.chat_id == str(body.chat_id)))
+    if group is None and messenger.is_chat_app():
+        # Made from the chat app's dashboard: it may be mapped before the bot has heard of it.
+        group = Group(chat_id=str(body.chat_id), title=body.title, team_ids=[])
+        session.add(group)
     if group is None or group.company_id not in (None, company_id):
         raise HTTPException(404)
     teams = {t.name: t.id for t in session.scalars(select(Team).where(Team.company_id == company_id))}
@@ -312,6 +410,14 @@ def map_group(company_id: str, body: GroupMap, session: Session = Depends(get_se
     group.company_id = company_id
     group.team_ids = [teams[n] for n in body.team_names]
     session.commit()
+    if messenger.is_chat_app():
+        # Chat app: the group's members get this team's roles now (admins as supervisors).
+        try:
+            roster.sync_roles(session, _company(session, company_id), messenger.get_client())
+            session.commit()
+        except Exception:
+            session.rollback()  # the worker's periodic check will set them
+            log.warning("could not read the group's members yet", exc_info=True)
     return {"ok": True}
 
 
@@ -670,7 +776,11 @@ PEOPLE_SCRIPT = """<script>
       node.onclick = () => { if (!ask || confirm(ask)) act(work, done); };
       box.append(node);
     };
-    if (person.status === 'invited') {
+    if (data.chat_app && person.status === 'invited') {
+      // Chat app: people join by signing up there; roles come from the groups they are in.
+      box.append(el('span', {className: 'muted', textContent: 'Joins by signing up in the chat app'}));
+    }
+    if (person.status === 'invited' && !data.chat_app) {
       button(links[person.id] ? 'New link' : 'Make start link',
              async () => { links[person.id] = (await call('POST', `/people/${person.id}/link`)).link; },
              `Link ready for ${person.name}. Copy it and send it to them.`, '', links[person.id] ? '' : 'primary');
@@ -907,10 +1017,9 @@ SAFETY_SCRIPT = """<script>
 </script>"""
 
 
-@router.get("/{company_id}", response_class=HTMLResponse)
-def page(company_id: str, session: Session = Depends(get_session)):
-    company = _company(session, company_id)
-
+def _overview(session: Session, company_id: str) -> list[tuple[str, list[str], list[list], bool]]:
+    """The activity tables: (title, headers, rows, open). Shown on this page and, as JSON,
+    on the chat app's company dashboard."""
     def rows(model, order, limit=50):
         return list(session.scalars(
             select(model).where(model.company_id == company_id).order_by(order.desc()).limit(limit)
@@ -918,29 +1027,11 @@ def page(company_id: str, session: Session = Depends(get_session)):
 
     names = {p.id: p.name for p in session.scalars(select(Person).where(Person.company_id == company_id))}
     teams = {t.id: t.name for t in session.scalars(select(Team).where(Team.company_id == company_id))}
-    people = session.scalars(select(Person).where(Person.company_id == company_id).order_by(Person.name)).all()
-    policy = Policy.model_validate(company.policy or {})
-    people_data = {
-        "company_id": company_id, "teams": sorted(teams.values()),
-        "link_hours": policy.enrollment_link_ttl_hours,
-        "people": [_person_json(p, teams) for p in people],
-    }
-    parts = [
-        f"<title>{html.escape(company.name)}</title>", PAGE_STYLE, PAGER_SCRIPT, "<main>",
-        f'<header class="top"><div><h1>{html.escape(company.name)}</h1>'
-        f'<span class="muted">Company id <code>{html.escape(company_id)}</code></span></div>'
-        f'<div class="clock">Clock {clock.now(session):%Y-%m-%d %H:%M} UTC</div></header>',
-        _metric_tiles(metrics_for(session, company_id)),
-        PEOPLE_SECTION,
-        # JSON inside a script tag: "<" is escaped so a name cannot close the tag.
-        '<script id="people-data" type="application/json">'
-        f'{json.dumps(people_data).replace("<", chr(92) + "u003c")}</script>',
-        PEOPLE_SCRIPT,
-        SAFETY_SECTION,
-        '<script id="safety-data" type="application/json">'
-        f'{json.dumps({"company_id": company_id, "safety": _safety_json(policy)}).replace("<", chr(92) + "u003c")}'
-        "</script>",
-        SAFETY_SCRIPT,
+
+    def _table(title, headers, data, open_=True):
+        return (title, headers, data, open_)
+
+    return [
         _table("Approval trail (demo values, decision 2)", ["At", "Who", "Action", "Approval"], [
             [d.at, names.get(d.person_id), d.reason or d.outcome,
              "one tap" if d.step == "gate" else "none"]
@@ -976,6 +1067,49 @@ def page(company_id: str, session: Session = Depends(get_session)):
             for o in rows(Outbox, Outbox.next_attempt_at)], open_=False),
         _table("Unmapped groups", ["Chat id", "Title"], [
             [g.chat_id, g.title] for g in session.scalars(select(Group).where(Group.company_id.is_(None)))]),
+    ]
+
+
+@router.get("/{company_id}/overview")
+def overview(company_id: str, session: Session = Depends(get_session)):
+    """Metrics and the activity tables, for the chat app's company dashboard."""
+    _company(session, company_id)
+    teams = sorted(t.name for t in session.scalars(select(Team).where(Team.company_id == company_id)))
+    tables = [{"title": title, "headers": headers, "rows": rows, "open": open_}
+              for title, headers, rows, open_ in _overview(session, company_id)
+              if title != "Unmapped groups"]  # not this company's: never shown to its admin
+    return jsonable_encoder({"metrics": metrics_for(session, company_id), "teams": teams, "tables": tables})
+
+
+@router.get("/{company_id}", response_class=HTMLResponse)
+def page(company_id: str, session: Session = Depends(get_session)):
+    company = _company(session, company_id)
+    teams = {t.id: t.name for t in session.scalars(select(Team).where(Team.company_id == company_id))}
+    people = session.scalars(select(Person).where(Person.company_id == company_id).order_by(Person.name)).all()
+    policy = Policy.model_validate(company.policy or {})
+    people_data = {
+        "company_id": company_id, "teams": sorted(teams.values()),
+        "link_hours": policy.enrollment_link_ttl_hours,
+        "chat_app": messenger.is_chat_app(),
+        "people": [_person_json(p, teams) for p in people],
+    }
+    parts = [
+        f"<title>{html.escape(company.name)}</title>", PAGE_STYLE, PAGER_SCRIPT, "<main>",
+        f'<header class="top"><div><h1>{html.escape(company.name)}</h1>'
+        f'<span class="muted">Company id <code>{html.escape(company_id)}</code></span></div>'
+        f'<div class="clock">Clock {clock.now(session):%Y-%m-%d %H:%M} UTC</div></header>',
+        _metric_tiles(metrics_for(session, company_id)),
+        PEOPLE_SECTION,
+        # JSON inside a script tag: "<" is escaped so a name cannot close the tag.
+        '<script id="people-data" type="application/json">'
+        f'{json.dumps(people_data).replace("<", chr(92) + "u003c")}</script>',
+        PEOPLE_SCRIPT,
+        SAFETY_SECTION,
+        '<script id="safety-data" type="application/json">'
+        f'{json.dumps({"company_id": company_id, "safety": _safety_json(policy)}).replace("<", chr(92) + "u003c")}'
+        "</script>",
+        SAFETY_SCRIPT,
+        *[_table(title, headers, rows, open_=open_) for title, headers, rows, open_ in _overview(session, company_id)],
         "</main>",
     ]
     return "".join(parts)
